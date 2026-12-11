@@ -41,7 +41,7 @@ npm run build
 先确认 GitHub 仓库已经创建：
 
 ```text
-https://github.com/Hange233jyh/Hange233jyh.github.io
+https://github.com/h4Ng3/h4Ng3.github.io
 ```
 
 然后：
@@ -66,7 +66,7 @@ Folder: / (root)
 访问：
 
 ```text
-https://Hange233jyh.github.io
+https://h4Ng3.github.io
 ```
 
 ## 页面
@@ -77,7 +77,7 @@ https://Hange233jyh.github.io
 - `/categories/`：分类
 - `/about/`：关于
 - `/resume/`：个人简历 / 音游角落（独立页面）
-- `/rhythm/`：音游 SIDE B（独立页面，亮色；歌单、壁纸、手元）
+- `/rhythm/`：音游 SIDE B（独立页面，亮色；目前是“正在施工中”占位）
 
 ## 目录说明
 

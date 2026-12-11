@@ -20,6 +20,6 @@ type: about
 
 ## 联系
 
-- GitHub：[h4Ng3](https://github.com/Hange233jyh)
+- GitHub：[h4Ng3](https://github.com/h4Ng3)
 
 > 博客里的内容仅用于学习记录；请勿用于未授权的测试。
