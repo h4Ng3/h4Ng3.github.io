@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://h4Ng3.github.io
+url: https://Hange233jyh.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -102,5 +102,5 @@ theme: butterfly
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repo: https://github.com/h4Ng3/h4Ng3.github.io.git
+  repo: https://github.com/Hange233jyh/Hange233jyh.github.io.git
   branch: gh-pages

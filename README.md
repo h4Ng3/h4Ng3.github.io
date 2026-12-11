@@ -41,7 +41,7 @@ npm run build
 先确认 GitHub 仓库已经创建：
 
 ```text
-https://github.com/h4Ng3/h4Ng3.github.io
+https://github.com/Hange233jyh/Hange233jyh.github.io
 ```
 
 然后：
@@ -66,7 +66,7 @@ Folder: / (root)
 访问：
 
 ```text
-https://h4Ng3.github.io
+https://Hange233jyh.github.io
 ```
 
 ## 目录说明

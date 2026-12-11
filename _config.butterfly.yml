@@ -46,7 +46,7 @@ code_blocks:
 # Formal:
 #   icon: link || the description || color
 social:
-  fab fa-github: https://github.com/h4Ng3 || Github || '#24292e'
+  fab fa-github: https://github.com/Hange233jyh || Github || '#24292e'
 # --------------------------------------
 # Image Settings
 # --------------------------------------
@@ -287,7 +287,7 @@ aside:
       enable: true
       icon: fab fa-github
       text: 关注我
-      link: https://github.com/h4Ng3
+      link: https://github.com/Hange233jyh
   card_announcement:
     enable: true
     content: 记录逆向、CTF 与二进制安全的学习过程。慢慢来，但不要停。
