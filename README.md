@@ -77,6 +77,7 @@ https://Hange233jyh.github.io
 - `/categories/`：分类
 - `/about/`：关于
 - `/resume/`：个人简历 / 音游角落（独立页面）
+- `/rhythm/`：音游 SIDE B（独立页面，亮色；歌单、壁纸、手元）
 
 ## 目录说明
 
