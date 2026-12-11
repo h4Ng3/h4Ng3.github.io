@@ -22,6 +22,7 @@ menu:
   归档: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
   分类: /categories/ || fas fa-folder-open
+  简历: /resume/ || fas fa-file-alt
   关于: /about/ || fas fa-user
 # --------------------------------------
 # Code Blocks Settings
@@ -147,7 +148,7 @@ index_top_img_height: 70vh
 
 # The subtitle on homepage
 subtitle:
-  enable: false
+  enable: true
   # Typewriter Effect
   effect: true
   # Customize typed.js
@@ -163,6 +164,9 @@ subtitle:
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
+    - 学习逆向，记录没做出来的部分
+    - 也打音游，偶尔录手元
+    - 逆向 / CTF / 二进制安全
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -290,7 +294,7 @@ aside:
       link: https://github.com/Hange233jyh
   card_announcement:
     enable: true
-    content: 记录逆向、CTF 与二进制安全的学习过程。慢慢来，但不要停。
+    content: 逆向 / CTF / 音游。慢慢来，但不要停。
   card_recent_post:
     enable: true
     # If set 0 will show all

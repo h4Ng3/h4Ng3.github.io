@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简历 · h4Ng3</title>
+  <meta name="description" content="h4Ng3 的个人简历：逆向 / CTF / 二进制安全。">
+  <style>
+    :root {
+      --bg: #0d1b2a;
+      --bg-soft: #101f2e;
+      --panel: rgba(18, 36, 52, .82);
+      --line: rgba(126, 170, 170, .22);
+      --ink: #f3f7f6;
+      --muted: #9fb3b3;
+      --teal: #1b8a78;
+      --gold: #d9a441;
+      --danger: #d96b5f;
+      --max: 1080px;
+      --nav-h: 64px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    .mono { font-family: Consolas, "Cascadia Code", monospace; }
+
+    /* ---------- 顶部导航 ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--nav-h);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: linear-gradient(to bottom, rgba(8, 18, 28, .86), rgba(8, 18, 28, 0));
+      backdrop-filter: blur(8px);
+      transition: background .25s ease, border-color .25s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.is-solid {
+      background: rgba(8, 18, 28, .92);
+      border-bottom-color: var(--line);
+    }
+    .nav-brand {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-brand::before { content: "> "; color: var(--teal); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .nav-cta {
+      color: var(--ink);
+      border: 1px solid rgba(217, 164, 65, .45);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    @media (max-width: 720px) {
+      .nav { padding: 0 18px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { font-size: 13px; }
+      .nav-links .hide-sm { display: none; }
+    }
+
+    /* ---------- 首屏 ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: calc(var(--nav-h) + 24px) 28px 96px;
+      overflow: hidden;
+    }
+    .hero-media { position: absolute; inset: 0; z-index: 0; }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 18, 28, .9) 0%, rgba(8, 18, 28, .48) 48%, rgba(8, 18, 28, .18) 100%),
+        linear-gradient(to top, rgba(8, 18, 28, .92) 0%, rgba(8, 18, 28, .1) 55%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(126, 170, 170, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126, 170, 170, .08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.6), transparent 75%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      width: 100%; max-width: var(--max); margin: 0 auto;
+    }
+    .hero-kicker {
+      margin: 0 0 16px;
+      color: var(--teal);
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: .16em;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(44px, 8vw, 92px);
+      line-height: 1.08;
+      letter-spacing: .04em;
+      font-weight: 800;
+      text-shadow: 0 8px 40px rgba(0, 0, 0, .35);
+      min-height: 1.1em;
+    }
+    .hero-sub {
+      margin: 20px 0 0;
+      font-size: clamp(15px, 2vw, 20px);
+      color: rgba(243, 247, 246, .88);
+      letter-spacing: .06em;
+      min-height: 1.6em;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: .95em;
+      margin-left: 6px;
+      vertical-align: -.12em;
+      background: var(--teal);
+      animation: blink 1s steps(1, end) infinite;
+    }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 10px 18px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-meta span::before { content: ""; width: 6px; height: 6px; background: var(--gold); display: inline-block; }
+    .scroll-down {
+      position: absolute; left: 50%; bottom: 28px; z-index: 2;
+      transform: translateX(-50%);
+      color: rgba(243, 247, 246, .55);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+
+    /* ---------- 通用 section ---------- */
+    .section {
+      position: relative;
+      padding: 96px 28px;
+    }
+    .section-inner { width: 100%; max-width: var(--max); margin: 0 auto; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+    .kicker { margin: 0 0 8px; color: var(--teal); font-family: Consolas, monospace; font-size: 12px; letter-spacing: .18em; }
+    .section-title { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; }
+    .section-desc { margin: 10px 0 0; color: var(--muted); font-size: 14px; max-width: 700px; }
+    .jump {
+      flex: 0 0 auto;
+      color: var(--muted); text-decoration: none;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px; font-size: 12px;
+      transition: .2s;
+    }
+    .jump:hover { color: var(--ink); border-color: var(--teal); }
+
+    /* ---------- 简历概览 ---------- */
+    .profile {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px 28px;
+      padding: 22px 26px;
+      margin-bottom: 46px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(27, 138, 120, .1), rgba(18, 36, 52, .6));
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .16);
+    }
+    .profile-left { display: flex; align-items: center; gap: 18px; }
+    .profile-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid rgba(27, 138, 120, .7);
+      object-fit: cover;
+      background: var(--bg);
+    }
+    .profile-name { margin: 0; font-size: 24px; letter-spacing: .04em; }
+    .profile-title { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .profile-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .profile-links a {
+      color: var(--teal); text-decoration: none;
+      border: 1px solid rgba(27, 138, 120, .4);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px;
+    }
+    .profile-links a:hover { background: rgba(27, 138, 120, .12); }
+
+    /* ---------- 简历树 ---------- */
+    .tree { position: relative; padding-left: 30px; }
+    .tree::before {
+      content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px;
+      width: 2px; background: rgba(27, 138, 120, .55);
+    }
+    .tree ul { list-style: none; margin: 0; padding: 0; }
+    .tree > ul > li { position: relative; padding: 0 0 30px 0; }
+    .tree > ul > li::before {
+      content: ""; position: absolute; left: -28px; top: 9px;
+      width: 10px; height: 10px; border: 2px solid var(--teal);
+      background: var(--bg); box-sizing: border-box;
+    }
+    .tree h3 { margin: 0 0 7px; font-size: 18px; letter-spacing: .02em; }
+    .tree .time { color: var(--gold); font-size: 12px; font-family: Consolas, monospace; }
+    .tree .desc { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .tree .children { margin: 10px 0 0 6px; padding-left: 24px; border-left: 1px solid rgba(126, 170, 170, .2); }
+    .tree .children li { position: relative; padding: 10px 0 10px 0; }
+    .tree .children li::before {
+      content: ""; position: absolute; left: -29px; top: 20px;
+      width: 7px; height: 7px; background: rgba(27, 138, 120, .55);
+    }
+    .tree .children h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .tag {
+      font-size: 11px; color: var(--teal);
+      background: rgba(27, 138, 120, .1);
+      border: 1px solid rgba(27, 138, 120, .18);
+      border-radius: 999px; padding: 2px 9px;
+    }
+
+    /* ---------- 音游 / SIDE B ---------- */
+    .rhythm-card {
+      position: relative;
+      margin: 0 0 46px;
+      padding: 20px 24px 18px;
+      border: 1px solid rgba(217, 164, 65, .28);
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, rgba(217, 164, 65, .05), transparent 45%),
+        rgba(18, 36, 52, .48);
+      overflow: hidden;
+    }
+    .rhythm-card::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(27, 138, 120, .7), transparent);
+    }
+    .rhythm-head {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-family: Consolas, monospace;
+      font-size: 11px; letter-spacing: .12em;
+      color: var(--gold);
+    }
+    .rhythm-head span:last-child { color: var(--muted); }
+    .rhythm-bars {
+      display: flex; align-items: flex-end; gap: 5px;
+      height: 46px; margin-bottom: 14px;
+      opacity: .8;
+    }
+    .rhythm-bars i {
+      display: block; flex: 1;
+      height: var(--h, 40%);
+      background: linear-gradient(to top, rgba(27, 138, 120, .18), var(--teal));
+      transform-origin: bottom;
+      animation: rhythmPulse 1.8s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+    .rhythm-bars i:nth-child(3n) { background: linear-gradient(to top, rgba(217, 164, 65, .1), var(--gold)); }
+    @keyframes rhythmPulse {
+      0%, 100% { transform: scaleY(.45); opacity: .45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .rhythm-games {
+      color: var(--ink); font-size: 13px; letter-spacing: .02em;
+      line-height: 1.7;
+    }
+    .rhythm-foot {
+      margin-top: 8px;
+      font-family: Consolas, monospace;
+      font-size: 10px; letter-spacing: .16em; color: var(--muted);
+    }
+    .rhythm-foot span { color: var(--gold); margin: 0 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .rhythm-bars i { animation: none; transform: none; opacity: .8; }
+    }
+
+    /* ---------- 页脚 ---------- */
+    .footer {
+      padding: 46px 28px 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer a { color: var(--teal); text-decoration: none; }
+
+    @media (max-width: 720px) {
+      .hero { padding: calc(var(--nav-h) + 16px) 20px 84px; }
+      .section { padding: 72px 20px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .profile { padding: 18px; }
+      .profile-left { gap: 13px; }
+      .profile-avatar { width: 54px; height: 54px; }
+      .profile-name { font-size: 21px; }
+      .tree { padding-left: 24px; }
+      .tree > ul > li::before { left: -22px; }
+      .tree .children { padding-left: 18px; }
+      .tree .children li::before { left: -23px; }
+    }
+
+    @media print {
+      .nav, .hero, .footer, .jump, .scroll-down { display: none !important; }
+      body { background: #fff; color: #111; }
+      .section { padding: 0; }
+      .section-title, .tree h3, .tree .children h4 { color: #111; }
+      .tree .desc, .profile-title { color: #444; }
+      .profile { background: #fff; border-color: #bbb; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <a class="nav-brand" href="/">h4Ng3</a>
+    <div class="nav-links">
+      <a href="/" class="hide-sm">博客</a>
+      <a href="/archives/" class="hide-sm">归档</a>
+      <a href="#resume">简历</a>
+      <a href="https://github.com/Hange233jyh" target="_blank" rel="noopener" class="nav-cta">GitHub</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="/img/banner.png" alt="">
+      <div class="hero-scrim"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-kicker">PORTFOLIO / 2026</p>
+      <h1 class="hero-title"><span data-type="title">丨h4Ng3</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="hero-sub"><span data-type="sub">· 学习逆向，也打音游；记录没做出来的部分</span></p>
+      <div class="hero-meta">
+        <span>成都信息工程大学 · 网络空间安全</span>
+        <span>方向：逆向 / CTF / 二进制安全</span>
+        <span>音游 / Rhythm Games</span>
+      </div>
+    </div>
+    <a class="scroll-down" href="#resume">SCROLL</a>
+  </section>
+
+  <section class="section" id="resume">
+    <div class="section-inner">
+      <header class="section-head">
+        <div>
+          <p class="kicker">RESUME / 个人简历</p>
+          <h2 class="section-title">目前走过的路</h2>
+          <p class="section-desc">不是一份“什么都会”的简历，是一份还在进行中的学习记录。</p>
+        </div>
+        <a class="jump" href="#bottom">跳至最下 ↓</a>
+      </header>
+
+      <div class="profile">
+        <div class="profile-left">
+          <img class="profile-avatar" src="/img/avatar.png" alt="h4Ng3">
+          <div>
+            <h3 class="profile-name">h4Ng3</h3>
+            <p class="profile-title">成都信息工程大学 · 网络空间安全 · 本科在读 / 音游 &amp; 手元</p>
+          </div>
+        </div>
+        <div class="profile-links">
+          <a href="https://github.com/Hange233jyh" target="_blank" rel="noopener">GitHub</a>
+          <a href="/">博客首页</a>
+          <a href="/about/">关于</a>
+        </div>
+      </div>
+
+      <div class="rhythm-card" aria-label="音游兴趣">
+        <div class="rhythm-head">
+          <span>SIDE B / RHYTHM GAMES</span>
+          <span>BPM 180 · 4/4</span>
+        </div>
+        <div class="rhythm-bars" aria-hidden="true">
+          <i style="--h:38%; --d:.0s"></i><i style="--h:72%; --d:.12s"></i><i style="--h:52%; --d:.24s"></i>
+          <i style="--h:88%; --d:.36s"></i><i style="--h:44%; --d:.48s"></i><i style="--h:66%; --d:.6s"></i>
+          <i style="--h:34%; --d:.72s"></i><i style="--h:78%; --d:.84s"></i><i style="--h:58%; --d:.96s"></i>
+          <i style="--h:92%; --d:1.08s"></i><i style="--h:48%; --d:1.2s"></i><i style="--h:70%; --d:1.32s"></i>
+        </div>
+        <div class="rhythm-games">
+          Phigros · Arcaea · maimai · 中二节奏 · 范式起源 · 喵斯快跑
+        </div>
+        <div class="rhythm-foot">PERFECT <span>·</span> GREAT <span>·</span> MISS</div>
+      </div>
+
+      <div class="tree">
+        <ul>
+          <li>
+            <h3>教育经历 <span class="time">2025.09 — 2029.06（预计）</span></h3>
+            <p class="desc">成都信息工程大学 · 网络空间安全 · 本科</p>
+            <div class="children">
+              <ul>
+                <li>
+                  <h4>在学课程</h4>
+                  <p class="desc">C/C++、数据结构、计算机组成、操作系统、网络安全基础。</p>
+                </li>
+                <li>
+                  <h4>学习方向</h4>
+                  <p class="desc">逆向工程、CTF Reverse、二进制安全。</p>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <h3>项目 / 考核 <span class="time">2026.10 — 至今</span></h3>
+            <p class="desc">从题目到真实软件，做一些“没有源码也要看明白”的练习。</p>
+            <div class="children">
+              <ul>
+                <li>
+                  <h4>剪映导出流程逆向 · 三叶草三面考核</h4>
+                  <p class="desc">用 IDA / Frida / 自写 DLL 定位导出按钮背后的模块、类、对象和调用链；完成一次可验证的导出。任务 5 受完整性保护限制，任务 8/9 未完成。</p>
+                  <div class="tags">
+                    <span class="tag">IDA</span><span class="tag">Frida</span><span class="tag">x64</span><span class="tag">Qt</span><span class="tag">DLL 注入</span>
+                  </div>
+                </li>
+                <li>
+                  <h4>个人博客 · h4Ng3的网安笔记</h4>
+                  <p class="desc">Hexo + Butterfly + GitHub Pages，记录逆向学习、工具使用和题目复盘。</p>
+                  <div class="tags">
+                    <span class="tag">Hexo</span><span class="tag">Markdown</span><span class="tag">GitHub Pages</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <h3>CTF / 练习 <span class="time">持续</span></h3>
+            <p class="desc">逆向题目复现、Writeup、基础工具链练习。</p>
+            <div class="children">
+              <ul>
+                <li>
+                  <h4>逆向题复盘</h4>
+                  <p class="desc">从 PE/汇编基础开始，练习静态分析、动态调试和脚本辅助。</p>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <h3>兴趣 / 音游 <span class="time">持续</span></h3>
+            <p class="desc">主玩移动端音游，偶尔录手元。这里只是个人记录，不是官方。</p>
+            <div class="children">
+              <ul>
+                <li>
+                  <h4>常玩</h4>
+                  <div class="tags">
+                    <span class="tag">Phigros</span><span class="tag">Arcaea</span><span class="tag">maimai</span>
+                    <span class="tag">中二节奏</span><span class="tag">范式起源</span><span class="tag">喵斯快跑</span>
+                  </div>
+                </li>
+                <li>
+                  <h4>偏好</h4>
+                  <p class="desc">读谱、背板、刷准度；也喜欢看别人的手元。</p>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li>
+            <h3>技能栈 <span class="time">学习中</span></h3>
+            <div class="tags">
+              <span class="tag">C/C++</span><span class="tag">Python</span><span class="tag">IDA Pro</span>
+              <span class="tag">x64dbg</span><span class="tag">Frida</span><span class="tag">Git</span>
+              <span class="tag">PowerShell</span><span class="tag">Qt / QML（入门）</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="bottom">
+    <div class="footer-inner">
+      <span>© 2026 h4Ng3 · 慢慢来，但不要停。</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.getElementById('nav');
+      const onScroll = () => nav.classList.toggle('is-solid', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const title = document.querySelector('[data-type="title"]');
+      const sub = document.querySelector('[data-type="sub"]');
+      const titleText = title.textContent;
+      const subText = sub.textContent;
+      if (reduce) return;
+
+      title.textContent = '';
+      sub.textContent = '';
+      let i = 0;
+      const typeTitle = () => {
+        if (i <= titleText.length) {
+          title.textContent = titleText.slice(0, i++);
+          setTimeout(typeTitle, 90);
+        } else {
+          setTimeout(typeSub, 260);
+        }
+      };
+      let j = 0;
+      const typeSub = () => {
+        if (j <= subText.length) {
+          sub.textContent = subText.slice(0, j++);
+          setTimeout(typeSub, 38);
+        }
+      };
+      setTimeout(typeTitle, 300);
+    })();
+  </script>
+</body>
+</html>

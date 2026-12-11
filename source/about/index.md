@@ -13,6 +13,11 @@ type: about
 目前在学逆向，方向是 CTF 逆向 / 二进制安全。  
 这个博客用来记录学习过程、工具使用和题目复盘。
 
+## 音游 / 手元
+
+业余会打移动端音游：Phigros、Arcaea、maimai、中二节奏、范式起源、喵斯快跑。
+偶尔录手元。游戏名称仅作个人兴趣记录，非官方。
+
 ## 联系
 
 - GitHub：[h4Ng3](https://github.com/Hange233jyh)
