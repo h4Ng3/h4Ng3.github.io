@@ -69,6 +69,15 @@ Folder: / (root)
 https://Hange233jyh.github.io
 ```
 
+## 页面
+
+- `/`：博客首页（最新文章）
+- `/archives/`：归档
+- `/tags/`：标签
+- `/categories/`：分类
+- `/about/`：关于
+- `/resume/`：个人简历 / 音游角落（独立页面）
+
 ## 目录说明
 
 ```text
