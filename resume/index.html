@@ -191,6 +191,8 @@
       width: 7px; height: 7px; background: rgba(27, 138, 120, .55);
     }
     .tree .children h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
+    .tree .children h4 a { color: var(--teal); text-decoration: none; }
+    .tree .children h4 a:hover { text-decoration: underline; }
     .tree .children .sub { color: var(--muted); font-size: 13px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
     .tag {
@@ -200,6 +202,10 @@
       border-radius: 999px; padding: 2px 9px;
     }
     .tag.gold { color: var(--gold); background: rgba(217, 164, 65, .08); border-color: rgba(217, 164, 65, .25); }
+
+    /* ---------- 留言 ---------- */
+    .comment-box { margin-top: 8px; min-height: 120px; }
+    .comment-note { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
 
     /* ---------- 页脚 ---------- */
     .footer {
@@ -224,7 +230,7 @@
     }
 
     @media print {
-      .nav, .hero, .footer { display: none !important; }
+      .nav, .hero, .footer, #comments { display: none !important; }
       body { background: #fff; color: #111; }
       .section { padding: 0; }
       .tree h3, .tree .children h4 { color: #111; }
@@ -296,8 +302,8 @@
                   <p class="desc">个人赛，方向 Reverse。</p>
                 </li>
                 <li>
-                  <h4>极客大挑战 · 个人赛 <span class="sub mono">2026</span></h4>
-                  <p class="desc">个人总分校内新生第 17 名。</p>
+                  <h4>极客大挑战 · 双人赛（单人参赛）<span class="sub mono">2026</span></h4>
+                  <p class="desc">队友中途退出，按个人成绩计：校内新生总分第 17 名。</p>
                 </li>
               </ul>
             </div>
@@ -324,10 +330,17 @@
             <div class="children">
               <ul>
                 <li>
-                  <h4>re-toolbox · 二进制分析小工具集 <span class="sub mono">开源</span></h4>
+                  <h4><a href="https://github.com/h4Ng3/re-toolbox" target="_blank" rel="noopener">re-toolbox</a> · 二进制分析小工具集 <span class="sub mono">开源</span></h4>
                   <p class="desc">PE 加壳特征检测、内存 dump 与节表重建、花指令辅助定位、IDA 批量脚本；Python + capstone + pefile。</p>
                   <div class="tags">
                     <span class="tag">Python</span><span class="tag">capstone</span><span class="tag">pefile</span><span class="tag">IDAPython</span>
+                  </div>
+                </li>
+                <li>
+                  <h4><a href="https://github.com/h4Ng3/mba-lab" target="_blank" rel="noopener">mba-lab</a> · MBA 混淆化简工具 <span class="sub mono">开源</span></h4>
+                  <p class="desc">把 <code>(x ^ y) + 2 * (x &amp; y)</code> 这类混淆还原成 <code>x + y</code>：角点签名剪枝 + 枚举合成 + z3 等价证明，附 7 条回归用例。</p>
+                  <div class="tags">
+                    <span class="tag">Python</span><span class="tag">z3</span><span class="tag">NumPy</span><span class="tag">MBA</span>
                   </div>
                 </li>
                 <li>
@@ -358,6 +371,31 @@
             </div>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comments">
+    <div class="section-inner">
+      <h2 class="section-title">留言</h2>
+      <p class="comment-note">用 GitHub 账号登录后可以直接评论，也可以只是打个招呼。</p>
+      <div class="comment-box">
+        <script src="https://giscus.app/client.js"
+          data-repo="h4Ng3/h4Ng3.github.io"
+          data-repo-id="R_kgDOWPn6vA"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWPn6vM4DNRIt"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="dark"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
       </div>
     </div>
   </section>
