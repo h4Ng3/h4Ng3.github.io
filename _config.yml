@@ -30,7 +30,6 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - 'resume/**'
-  - 'rhythm/**'
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -106,3 +105,15 @@ deploy:
   type: git
   repo: https://github.com/h4Ng3/h4Ng3.github.io.git
   branch: gh-pages
+
+# Feed
+# https://github.com/hexojs/hexo-generator-feed
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date

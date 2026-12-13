@@ -76,8 +76,8 @@ https://h4Ng3.github.io
 - `/tags/`：标签
 - `/categories/`：分类
 - `/about/`：关于
-- `/resume/`：个人简历 / 音游角落（独立页面）
-- `/rhythm/`：音游 SIDE B（独立页面，亮色；目前是“正在施工中”占位）
+- `/resume/`：个人简历（独立页面）
+- `/atom.xml`：RSS 订阅源
 
 ## 目录说明
 

@@ -191,6 +191,8 @@
       width: 7px; height: 7px; background: rgba(27, 138, 120, .55);
     }
     .tree .children h4 { margin: 0 0 3px; font-size: 15px; font-weight: 600; }
+    .tree .children h4 a { color: var(--teal); text-decoration: none; }
+    .tree .children h4 a:hover { text-decoration: underline; }
     .tree .children .sub { color: var(--muted); font-size: 13px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
     .tag {
@@ -200,6 +202,10 @@
       border-radius: 999px; padding: 2px 9px;
     }
     .tag.gold { color: var(--gold); background: rgba(217, 164, 65, .08); border-color: rgba(217, 164, 65, .25); }
+
+    /* ---------- 留言 ---------- */
+    .comment-box { margin-top: 8px; min-height: 120px; }
+    .comment-note { margin: 6px 0 14px; color: var(--muted); font-size: 13px; }
 
     /* ---------- 页脚 ---------- */
     .footer {
@@ -224,7 +230,7 @@
     }
 
     @media print {
-      .nav, .hero, .footer { display: none !important; }
+      .nav, .hero, .footer, #comments { display: none !important; }
       body { background: #fff; color: #111; }
       .section { padding: 0; }
       .tree h3, .tree .children h4 { color: #111; }
@@ -252,12 +258,11 @@
     </div>
     <div class="hero-content">
       <p class="hero-kicker">RESUME / 2026</p>
-      <h1 class="hero-title">景逸涵 · h4Ng3</h1>
-      <p class="hero-sub">成都信息工程大学 · 网络空间安全 · 本科在读</p>
+      <h1 class="hero-title">h4Ng3</h1>
+      <p class="hero-sub">网络空间安全 · 本科在读</p>
       <div class="hero-meta">
         <span>方向：逆向工程 / 二进制安全</span>
         <span>CTF Reverse</span>
-        <span>音游 / 手元</span>
       </div>
     </div>
   </section>
@@ -268,8 +273,8 @@
         <div class="profile-left">
           <img class="profile-avatar" src="/img/avatar.png" alt="h4Ng3">
           <div>
-            <h3 class="profile-name">景逸涵（h4Ng3）</h3>
-            <p class="profile-title">网络空间安全 · 本科在读 · 成都信息工程大学</p>
+            <h3 class="profile-name">h4Ng3</h3>
+            <p class="profile-title">网络空间安全 · 本科在读</p>
           </div>
         </div>
         <div class="profile-links">
@@ -283,7 +288,7 @@
         <ul>
           <li>
             <h3>教育经历 <span class="time">2026.09 — 2030.06（预计）</span></h3>
-            <p class="desc">成都信息工程大学 · 网络空间安全（工学 · 计算机类）· 本科</p>
+            <p class="desc">网络空间安全（工学 · 计算机类）· 本科在读</p>
             <p class="desc">在学：C / C++、数据结构、计算机组成、操作系统、网络安全基础。</p>
           </li>
 
@@ -292,12 +297,12 @@
             <div class="children">
               <ul>
                 <li>
-                  <h4>成都信息工程大学第二届 CTF 个人赛 · 二等奖 <span class="sub mono">2026</span></h4>
+                  <h4>校第二届 CTF 个人赛 · 二等奖 <span class="sub mono">2026</span></h4>
                   <p class="desc">个人赛，方向 Reverse。</p>
                 </li>
                 <li>
-                  <h4>极客大挑战 · 个人赛 <span class="sub mono">2026</span></h4>
-                  <p class="desc">个人总分校内新生第 17 名。</p>
+                  <h4>极客大挑战 · 双人赛（单人参赛）<span class="sub mono">2026</span></h4>
+                  <p class="desc">队友中途退出，按个人成绩计：校内新生总分第 17 名。</p>
                 </li>
               </ul>
             </div>
@@ -324,10 +329,17 @@
             <div class="children">
               <ul>
                 <li>
-                  <h4>re-toolbox · 二进制分析小工具集 <span class="sub mono">开源</span></h4>
+                  <h4><a href="https://github.com/h4Ng3/re-toolbox" target="_blank" rel="noopener">re-toolbox</a> · 二进制分析小工具集 <span class="sub mono">开源</span></h4>
                   <p class="desc">PE 加壳特征检测、内存 dump 与节表重建、花指令辅助定位、IDA 批量脚本；Python + capstone + pefile。</p>
                   <div class="tags">
                     <span class="tag">Python</span><span class="tag">capstone</span><span class="tag">pefile</span><span class="tag">IDAPython</span>
+                  </div>
+                </li>
+                <li>
+                  <h4><a href="https://github.com/h4Ng3/pe-triage" target="_blank" rel="noopener">pe-triage</a> · PE 首诊报告工具 <span class="sub mono">开源</span></h4>
+                  <p class="desc">把「看到什么 → 说明什么 → 下一步做什么」写成规则：高熵节、RawSize=0、RWX 节、TLS 回调、密码学常数、GBK 中文串，输出单文件 HTML 报告。</p>
+                  <div class="tags">
+                    <span class="tag">Python</span><span class="tag">pefile</span><span class="tag">静态分析</span><span class="tag">HTML 报告</span>
                   </div>
                 </li>
                 <li>
@@ -350,14 +362,32 @@
             </div>
           </li>
 
-          <li>
-            <h3>兴趣</h3>
-            <p class="desc">音游与手元：Phigros、Arcaea、maimai、中二节奏、范式起源、喵斯快跑。</p>
-            <div class="tags">
-              <span class="tag gold">Rhythm Games</span><span class="tag gold">Handcam</span>
-            </div>
-          </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="comments">
+    <div class="section-inner">
+      <h2 class="section-title">留言</h2>
+      <p class="comment-note">用 GitHub 账号登录后可以直接评论，也可以只是打个招呼。</p>
+      <div class="comment-box">
+        <script src="https://giscus.app/client.js"
+          data-repo="h4Ng3/h4Ng3.github.io"
+          data-repo-id="R_kgDOWPn6vA"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOWPn6vM4DNRIt"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="dark"
+          data-lang="zh-CN"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async>
+        </script>
       </div>
     </div>
   </section>
