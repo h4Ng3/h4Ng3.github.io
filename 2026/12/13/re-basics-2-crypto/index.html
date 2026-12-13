@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>逆向基础 2 · 加密与编码的识别 | h4Ng3的网安笔记</title><meta name="author" content="h4Ng3"><meta name="copyright" content="h4Ng3"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="凯撒、异或、Base64、RC4、TEA、AES：看到一段看不懂的数据，怎么判断它用了什么。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="逆向基础 2 · 加密与编码的识别">
+<meta property="og:url" content="https://h4ng3.github.io/2026/12/13/re-basics-2-crypto/index.html">
+<meta property="og:site_name" content="h4Ng3的网安笔记">
+<meta property="og:description" content="凯撒、异或、Base64、RC4、TEA、AES：看到一段看不懂的数据，怎么判断它用了什么。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://h4ng3.github.io/img/avatar.png">
+<meta property="article:published_time" content="2026-12-13T14:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:24:45.994Z">
+<meta property="article:author" content="h4Ng3">
+<meta property="article:tag" content="逆向">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://h4ng3.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "逆向基础 2 · 加密与编码的识别",
+  "url": "https://h4ng3.github.io/2026/12/13/re-basics-2-crypto/",
+  "image": "https://h4ng3.github.io/img/avatar.png",
+  "datePublished": "2026-12-13T14:30:00.000Z",
+  "dateModified": "2026-12-13T13:24:45.994Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "h4Ng3",
+      "url": "https://h4Ng3.github.io/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://h4ng3.github.io/2026/12/13/re-basics-2-crypto/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '逆向基础 2 · 加密与编码的识别',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="h4Ng3的网安笔记" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">4</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/banner.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">h4Ng3的网安笔记</span></a><a class="nav-page-title" href="/"><span class="site-name">逆向基础 2 · 加密与编码的识别</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">逆向基础 2 · 加密与编码的识别</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-13T14:30:00.000Z" title="发表于 2026-12-13 22:30:00">2026-12-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-13T13:24:45.994Z" title="更新于 2026-12-13 21:24:45">2026-12-13</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="逆向基础-2-·-加密与编码的识别"><a href="#逆向基础-2-·-加密与编码的识别" class="headerlink" title="逆向基础 2 · 加密与编码的识别"></a>逆向基础 2 · 加密与编码的识别</h1><h2 id="导言"><a href="#导言" class="headerlink" title="导言"></a>导言</h2><p>做逆向题经常遇到这种情况：程序里有一大段高熵数据，看着像乱码，反编译出来一堆异或和移位，不知道是什么。</p>
+<p>这时最忌讳直接开始”爆破”。更快的办法是先判断<strong>它用了什么</strong>——大多数题目用的都是那几个经典算法，而每个算法都有改不掉的特征。认出算法，就等于拿到了一半答案。</p>
+<p>这篇按”从简单到复杂”的顺序过一遍常见的东西，重点是<strong>识别特征</strong>，不是密码学证明。</p>
+<h2 id="先分清编码和加密"><a href="#先分清编码和加密" class="headerlink" title="先分清编码和加密"></a>先分清编码和加密</h2><p>这两件事经常被混着叫，但性质完全不同：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>编码</th>
+<th>加密</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要密钥吗</td>
+<td>不需要</td>
+<td>需要</td>
+</tr>
+<tr>
+<td>特征</td>
+<td>有固定字母表、长度规律</td>
+<td>输出接近随机</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>Base64、Hex、URL 编码</td>
+<td>RC4、TEA、AES</td>
+</tr>
+</tbody></table>
+<p><strong>遇到看不懂的字符串，先试编码，再想加密。</strong> 我见过最常见的误判，是把 UTF-16LE 的中文当成”加密数据”——它只是两个字节一个字符，用 ASCII 看当然是乱码。</p>
+<h2 id="从最简单的开始"><a href="#从最简单的开始" class="headerlink" title="从最简单的开始"></a>从最简单的开始</h2><h3 id="凯撒（位移）"><a href="#凯撒（位移）" class="headerlink" title="凯撒（位移）"></a>凯撒（位移）</h3><p>特征：字符逐个偏移一个固定量，字母表可能被换掉（不是 26 个字母，而是 95 个可打印字符）。识别方法是看输出是否仍然<strong>全部落在可打印字符范围</strong>、而且长度和输入一致。</p>
+<h3 id="异或"><a href="#异或" class="headerlink" title="异或"></a>异或</h3><p>特征：<code>xor</code> 指令到处出现，循环里对一个缓冲区逐字节异或。</p>
+<ul>
+<li>单字节异或：可以直接对 256 种密钥暴力，一秒钟的事；</li>
+<li>多字节密钥（比如循环异或 <code>&quot;vivo50&quot;</code>）：先看密钥是不是从常量&#x2F;字符串里来的；</li>
+<li><strong>关键判断</strong>：如果异或之后结果像正常文本，就对了；如果还是一团乱，说明还有别的层。</li>
+</ul>
+<h2 id="Base64：有字母表就能认"><a href="#Base64：有字母表就能认" class="headerlink" title="Base64：有字母表就能认"></a>Base64：有字母表就能认</h2><p>Base64 是最容易认的编码，特征非常固定：</p>
+<ul>
+<li>字母表 <code>A-Z a-z 0-9 + /</code> 会以字符串形式出现在程序里；</li>
+<li>长度是 4 的倍数，末尾常有 <code>=</code> 填充；</li>
+<li>解码后字节数约为原长度的 3&#x2F;4。</li>
+</ul>
+<p>很多题会套两层，比如先把结果当十六进制字符串、再 Base64——看到一次解码后仍然是”可打印但没意义”的串，就再解一次。</p>
+<h2 id="RC4：认-S-盒"><a href="#RC4：认-S-盒" class="headerlink" title="RC4：认 S 盒"></a>RC4：认 S 盒</h2><p>RC4 的初始化非常醒目：<strong>把 0 到 255 依次填进一个 256 字节的数组</strong>，然后做密钥调度（KSA）。所以静态看一眼数据段，如果有一串 <code>00 01 02 03 ... FF</code> 的连续字节，基本就是 RC4。</p>
+<p>它的结构是两段：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* KSA：用密钥打乱 S 盒 */</span></span><br><span class="line"><span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) S[i] = i;</span><br><span class="line">j = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) &#123;</span><br><span class="line">    j = (j + S[i] + key[i % keylen]) &amp; <span class="number">0xFF</span>;</span><br><span class="line">    swap(S[i], S[j]);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">/* PRGA：生成密钥流并异或 */</span></span><br><span class="line">i = j = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">for</span> (n = <span class="number">0</span>; n &lt; len; n++) &#123;</span><br><span class="line">    i = (i + <span class="number">1</span>) &amp; <span class="number">0xFF</span>;</span><br><span class="line">    j = (j + S[i]) &amp; <span class="number">0xFF</span>;</span><br><span class="line">    swap(S[i], S[j]);</span><br><span class="line">    out[n] = in[n] ^ S[(S[i] + S[j]) &amp; <span class="number">0xFF</span>];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>变种识别</strong>：出题人经常改 RC4 的几个地方——<code>j</code> 的初值不是 0、KSA 里多加一个 <code>+i</code>、丢弃前 N 个字节（drop）、或者 <code>S[(S[i]+S[j])]</code> 的加法换成异或。看到”整体结构是 RC4，但某一行不对劲”，就要把那一行单独拎出来处理。</p>
+<h2 id="TEA-XTEA：认常数"><a href="#TEA-XTEA：认常数" class="headerlink" title="TEA &#x2F; XTEA：认常数"></a>TEA &#x2F; XTEA：认常数</h2><p>TEA 家族有一个几乎不会变的常数：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0x9E3779B9   // delta，黄金比例 × 2^32</span><br></pre></td></tr></table></figure>
+
+<p>以及 32 轮循环结束后 <code>sum</code> 正好等于 <code>0xC6EF3720</code>（&#x3D; delta × 32）。<strong>看到这两个数，基本可以确定是 TEA 系</strong>。</p>
+<p>标准 TEA 一轮：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sum += delta;</span><br><span class="line">v0 += ((v1 &lt;&lt; <span class="number">4</span>) + k0) ^ (v1 + sum) ^ ((v1 &gt;&gt; <span class="number">5</span>) + k1);</span><br><span class="line">v1 += ((v0 &lt;&lt; <span class="number">4</span>) + k2) ^ (v0 + sum) ^ ((v0 &gt;&gt; <span class="number">5</span>) + k3);</span><br></pre></td></tr></table></figure>
+
+<p>XTEA 则把密钥按 <code>sum &amp; 3</code> 轮换，移位量固定为 4 和 5：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">v0 += (((v1 &lt;&lt; <span class="number">4</span>) ^ (v1 &gt;&gt; <span class="number">5</span>)) + v1) ^ (sum + key[sum &amp; <span class="number">3</span>]);</span><br></pre></td></tr></table></figure>
+
+<p><strong>变种识别</strong>：常见改法是换 delta、改轮数、把 <code>&gt;&gt;&lt;&lt;</code> 的位移量改掉。还有一种很隐蔽的写法：<code>sub 0x61C88647</code>——因为 <code>0x61C88647</code> 是 <code>0x9E3779B9</code> 的补码，所以它其实等于 <code>add 0x9E3779B9</code>。我在一道题里就是靠这个等价关系认出变种的。</p>
+<h2 id="AES：认-S-盒"><a href="#AES：认-S-盒" class="headerlink" title="AES：认 S 盒"></a>AES：认 S 盒</h2><p>AES 的特征是那张 256 字节的 S 盒，开头固定是 <code>63 7C 77 7B F2 6B 6F C5 30 01 67 2B FE D7 AB 76</code>。此外：</p>
+<ul>
+<li>分组固定 16 字节；</li>
+<li>轮数看密钥长度：128 位 10 轮、192 位 12 轮、256 位 14 轮；</li>
+<li>会有 Rcon 常数表（<code>01 02 04 08 10 20 40 80 1B 36</code>）；</li>
+<li>代码里有明显的”列混合”（GF(2^8) 乘法）。</li>
+</ul>
+<h2 id="一张识别清单"><a href="#一张识别清单" class="headerlink" title="一张识别清单"></a>一张识别清单</h2><p>拿到一段可疑数据，按这个顺序过：</p>
+<ol>
+<li><strong>常数</strong>：<code>0x9E3779B9</code> → TEA；SHA256 初值 <code>0x6A09E667...</code> → SHA 系；<code>0xEDB88320</code> → CRC32；<code>&quot;expand 32-byte k&quot;</code> → ChaCha；</li>
+<li><strong>初始化表</strong>：0..255 连续表 → RC4；<code>63 7C 77 7B...</code> → AES；</li>
+<li><strong>循环次数</strong>：32 → TEA 系；10&#x2F;12&#x2F;14 → AES；256 → RC4 的 KSA；</li>
+<li><strong>位运算形态</strong>：<code>&lt;&lt; 4</code> 和 <code>&gt;&gt; 5</code> 同时出现 → XTEA&#x2F;TEA；</li>
+<li><strong>输出长度</strong>：16 的倍数 → 分组密码；和输入等长 → 流密码&#x2F;异或；</li>
+<li><strong>已知明文</strong>：如果程序最后和某个常量比较，用这个常量反推输入，比正向爆破快得多。</li>
+</ol>
+<h2 id="几个踩过的坑"><a href="#几个踩过的坑" class="headerlink" title="几个踩过的坑"></a>几个踩过的坑</h2><ul>
+<li><strong>字节序</strong>：TEA&#x2F;AES 的密钥和分组经常按小端读，抄常数的时候容易抄反；</li>
+<li><strong>长度</strong>：<code>A - B</code> 算长度的写法，要看清是哪两个指针相减，算错一次能卡很久；</li>
+<li><strong>密钥复用</strong>：同一个密钥既加密 flag 又加密校验表，先解哪段会影响另一段；</li>
+<li><strong>反向求解优先</strong>：<code>xor / add / rol</code> 这类组合全部可逆，先想能不能反解，别上来就爆破。</li>
+</ul>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>识别算法靠的是<strong>特征</strong>，不是靠猜：</p>
+<ul>
+<li>编码看字母表和长度规律，加密看常数和结构；</li>
+<li>每个经典算法都有改不掉的东西：TEA 的 delta、RC4 的 S 盒、AES 的 S-box；</li>
+<li>认出算法之后，题目就变成”实现一遍”的问题了。</li>
+</ul>
+<p>下一篇讲 PE 结构和壳：程序在被反汇编之前，先要知道它是怎么被装进内存的。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://h4Ng3.github.io/">h4Ng3</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://h4ng3.github.io/2026/12/13/re-basics-2-crypto/">https://h4ng3.github.io/2026/12/13/re-basics-2-crypto/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://h4Ng3.github.io" target="_blank">h4Ng3的网安笔记</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E9%80%86%E5%90%91/">逆向</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/12/13/re-basics-1-assembly/" title="逆向基础 1 · 汇编、寄存器与栈"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">逆向基础 1 · 汇编、寄存器与栈</div></div><div class="info-2"><div class="info-item-1">逆向基础 1 · 汇编、寄存器与栈导言刚开始看逆向题的时候，很多人（包括我）都指望 IDA 的 F5 能直接给出答案。但伪代码会骗人——反编译器把内联指令、花指令、手工写的汇编算错是常事，它给出的变量可能根本没被赋值，看起来”逻辑不完整”。 那种时候只有一条路：回到汇编。 这一篇要解决的是最底层的一层：数据放在哪（寄存器）、对这些数据做什么（指令）、函数调用时数据怎么在栈上流动（栈和调用约定）。有 C 基础、没写过汇编的人也能看。 寄存器反汇编里经常出现 E?X、R?X（? 是 A&#x2F;B&#x2F;C&#x2F;D），还有调试器里标着 ESP、EBP、EIP 的箭头，它们都是寄存器。 通用寄存器与分工32 位下常用这八个：    寄存器 常见职责    EAX 函数返回值、算术语境下的累加器   EBX 通用，某些约定里用来保存不变量   ECX 循环计数器；rep 前缀的计数器   EDX 除法的高 32 位；某些 API 参数   ESI &#x2F; EDI 字符串操作源&#x2F;目的；也常做指针   ESP 栈顶指针，push 减小、pop 增大   EBP 栈...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/13/re-basics-1-assembly/" title="逆向基础 1 · 汇编、寄存器与栈"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-13</div><div class="info-item-2">逆向基础 1 · 汇编、寄存器与栈</div></div><div class="info-2"><div class="info-item-1">逆向基础 1 · 汇编、寄存器与栈导言刚开始看逆向题的时候，很多人（包括我）都指望 IDA 的 F5 能直接给出答案。但伪代码会骗人——反编译器把内联指令、花指令、手工写的汇编算错是常事，它给出的变量可能根本没被赋值，看起来”逻辑不完整”。 那种时候只有一条路：回到汇编。 这一篇要解决的是最底层的一层：数据放在哪（寄存器）、对这些数据做什么（指令）、函数调用时数据怎么在栈上流动（栈和调用约定）。有 C 基础、没写过汇编的人也能看。 寄存器反汇编里经常出现 E?X、R?X（? 是 A&#x2F;B&#x2F;C&#x2F;D），还有调试器里标着 ESP、EBP、EIP 的箭头，它们都是寄存器。 通用寄存器与分工32 位下常用这八个：    寄存器 常见职责    EAX 函数返回值、算术语境下的累加器   EBX 通用，某些约定里用来保存不变量   ECX 循环计数器；rep 前缀的计数器   EDX 除法的高 32 位；某些 API 参数   ESI &#x2F; EDI 字符串操作源&#x2F;目的；也常做指针   ESP 栈顶指针，push 减小、pop 增大   EBP 栈...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">h4Ng3</div><div class="author-info-description">记录逆向、CTF 与二进制安全的学习过程。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">4</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/h4Ng3"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/h4Ng3" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">逆向 / CTF。慢慢来，但不要停。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%80%86%E5%90%91%E5%9F%BA%E7%A1%80-2-%C2%B7-%E5%8A%A0%E5%AF%86%E4%B8%8E%E7%BC%96%E7%A0%81%E7%9A%84%E8%AF%86%E5%88%AB"><span class="toc-number">1.</span> <span class="toc-text">逆向基础 2 · 加密与编码的识别</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%BC%E8%A8%80"><span class="toc-number">1.1.</span> <span class="toc-text">导言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E7%BC%96%E7%A0%81%E5%92%8C%E5%8A%A0%E5%AF%86"><span class="toc-number">1.2.</span> <span class="toc-text">先分清编码和加密</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E6%9C%80%E7%AE%80%E5%8D%95%E7%9A%84%E5%BC%80%E5%A7%8B"><span class="toc-number">1.3.</span> <span class="toc-text">从最简单的开始</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%AF%E6%92%92%EF%BC%88%E4%BD%8D%E7%A7%BB%EF%BC%89"><span class="toc-number">1.3.1.</span> <span class="toc-text">凯撒（位移）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BC%82%E6%88%96"><span class="toc-number">1.3.2.</span> <span class="toc-text">异或</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Base64%EF%BC%9A%E6%9C%89%E5%AD%97%E6%AF%8D%E8%A1%A8%E5%B0%B1%E8%83%BD%E8%AE%A4"><span class="toc-number">1.4.</span> <span class="toc-text">Base64：有字母表就能认</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RC4%EF%BC%9A%E8%AE%A4-S-%E7%9B%92"><span class="toc-number">1.5.</span> <span class="toc-text">RC4：认 S 盒</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#TEA-XTEA%EF%BC%9A%E8%AE%A4%E5%B8%B8%E6%95%B0"><span class="toc-number">1.6.</span> <span class="toc-text">TEA &#x2F; XTEA：认常数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AES%EF%BC%9A%E8%AE%A4-S-%E7%9B%92"><span class="toc-number">1.7.</span> <span class="toc-text">AES：认 S 盒</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%BC%A0%E8%AF%86%E5%88%AB%E6%B8%85%E5%8D%95"><span class="toc-number">1.8.</span> <span class="toc-text">一张识别清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="toc-number">1.9.</span> <span class="toc-text">几个踩过的坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-number">1.10.</span> <span class="toc-text">小结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-2-crypto/" title="逆向基础 2 · 加密与编码的识别">逆向基础 2 · 加密与编码的识别</a><time datetime="2026-12-13T14:30:00.000Z" title="发表于 2026-12-13 22:30:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-1-assembly/" title="逆向基础 1 · 汇编、寄存器与栈">逆向基础 1 · 汇编、寄存器与栈</a><time datetime="2026-12-13T14:00:00.000Z" title="发表于 2026-12-13 22:00:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/weekly-2026-w50/" title="周报 · 2026 第 50 周">周报 · 2026 第 50 周</a><time datetime="2026-12-13T13:00:00.000Z" title="发表于 2026-12-13 21:00:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/11/hello/" title="欢迎">欢迎</a><time datetime="2026-12-11T13:30:00.000Z" title="发表于 2026-12-11 21:30:00">2026-12-11</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By h4Ng3</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"data-mapping":"pathname","data-strict":"0","data-reactions-enabled":"1","data-emit-metadata":"0","data-input-position":"top","data-lang":"zh-CN","data-loading":"lazy"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'h4Ng3/h4Ng3.github.io',
+      'data-repo-id': 'R_kgDOWPn6vA',
+      'data-category-id': 'DIC_kwDOWPn6vM4DNRIt',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !false) {
+    if (false) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
