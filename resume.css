@@ -1,0 +1,152 @@
+.banner.cv {
+  height: clamp(355px, 48svh, 540px);
+}
+.banner.cv img {
+  object-position: 55% 29%;
+  filter: brightness(1.28);
+}
+.cv h1 {
+  font: clamp(58px, 7.4vw, 116px)/1 Space;
+  letter-spacing: -0.07em;
+  transform: skew(-9deg);
+  margin: 12px 0;
+}
+.cv p {
+  letter-spacing: 0.08em;
+}
+.cv-body {
+  margin: 0 auto 85px;
+  width: min(960px, 88%);
+}
+.cv-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 25px 0;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.cv-links button {
+  margin-left: auto;
+}
+.cv-body section {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 15px;
+  padding: 44px 0;
+  border-top: 1px solid var(--hair);
+}
+.cv-body section > div {
+  min-width: 0;
+}
+.cv-body h2 {
+  font-size: 25px;
+  margin: 0;
+  letter-spacing: 0;
+}
+.cv-body h2:before {
+  content: '✦';
+  font-size: 17px;
+  vertical-align: middle;
+  color: var(--accent);
+  margin-right: 14px;
+}
+.cv-body small {
+  font:
+    14px Jet,
+    sans-serif;
+}
+.cv-body h3,
+.cv-body p {
+  margin: 4px 0;
+}
+.cv-body p + h3 {
+  margin-top: 26px;
+}
+.cv-body section a {
+  color: var(--accent);
+}
+@media (max-width: 700px) {
+  .banner.cv {
+    height: 370px;
+  }
+  .cv img {
+    object-position: 63% center;
+  }
+  .cv h1 {
+    font-size: 54px;
+  }
+  .cv p {
+    font-size: 13px;
+  }
+  .cv-body section {
+    display: block;
+    padding: 25px 0;
+  }
+  .cv-body h2 {
+    margin-bottom: 16px;
+    font-size: 21px;
+  }
+  .cv-links {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .cv-body h3 {
+    font-size: 17px;
+  }
+  .cv-body p {
+    font-size: 15px;
+  }
+}
+@media print {
+  body:has(.cv) {
+    --ink: black;
+    --bg: white;
+    --muted: #333;
+    --accent: black;
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  body:has(.cv)
+    :is(
+      header,
+      footer,
+      #audioBar,
+      #comments,
+      .cv-links,
+      .banner > img,
+      .banner em,
+      .banner:after
+    ) {
+    display: none;
+  }
+  .banner.cv {
+    height: auto;
+    background: white;
+    color: black;
+  }
+  .banner.cv > div {
+    margin: 0;
+  }
+  .cv h1 {
+    font-size: 32pt;
+  }
+  .cv-body {
+    width: 100%;
+    margin: 0;
+  }
+  .cv-body section {
+    padding: 12px 0;
+    break-inside: avoid;
+  }
+  .cv-body h2 {
+    font-size: 14pt;
+  }
+  .cv-body p + h3 {
+    margin-top: 8px;
+  }
+  .cv-body p {
+    line-height: 1.5;
+  }
+}

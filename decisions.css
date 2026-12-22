@@ -1,0 +1,161 @@
+/* Keep both endings in the conversation, with equal weight. */
+.reply.verdict {
+  border-color: #b8c8eb88;
+  background: linear-gradient(135deg, #131528f7, #26223ff7);
+}
+.verdict .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+  margin-top: 15px;
+}
+.taps .verdict .choices button {
+  font-size: 13px;
+  text-align: center;
+  border: 0;
+}
+.taps .verdict .choices .fate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 10px 2px 9px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  background: #242339;
+  color: #ffe3ed;
+  border-block: 1px solid #ecafc7;
+}
+.taps .verdict .choices .path11 {
+  background: linear-gradient(110deg, #663853, #332941);
+}
+.taps .verdict .choices .path14 {
+  background: linear-gradient(110deg, #c2c6ed, #f7f2fc);
+  color: #2d294a;
+  border-color: #fff;
+}
+.fate small {
+  display: block;
+  font: 10px Jet;
+  letter-spacing: 0.06em;
+  color: inherit;
+  opacity: 0.83;
+}
+.fate:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: currentColor;
+  left: 11%;
+  transform: skew(-11deg);
+  opacity: 0.45;
+}
+.taps .verdict .choices .fate:hover,
+.taps .verdict .choices .fate:focus-visible {
+  filter: brightness(1.22);
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.reply:not(.reading) .choices button:first-child {
+  color: #ffdf9c;
+}
+#beats [hidden] {
+  display: none !important;
+}
+#beats {
+  width: min(445px, 93vw);
+  padding-inline: 25px;
+}
+#modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#modes button {
+  border: 1px solid #b9add555;
+  border-radius: 8px;
+  color: #ffe4ae;
+  padding: 9px 5px;
+  font-size: 15px;
+}
+#modes button:hover,
+#modes button:focus-visible {
+  background: #cfbefe23;
+  border-color: #ffe1a5;
+}
+#modes button:only-child {
+  grid-column: 1/-1;
+}
+#keys {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 34px 0;
+}
+#keys button {
+  flex: 1;
+  max-width: 94px;
+  border: 1px solid #9185b5;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  color: #cdc5e8;
+  transition: background 0.08s;
+  touch-action: manipulation;
+  font: 15px Jet;
+}
+#keys button:before {
+  content: '✧';
+  font: 28px serif;
+}
+#keys button.lit {
+  background: #ffe2a1;
+  color: #352641;
+  box-shadow: 0 0 25px #ffdd9977;
+}
+#keys button.lit:before {
+  content: '✦';
+}
+@media (max-width: 410px) {
+  .taps .verdict .choices .fate {
+    font-size: 14px;
+  }
+  .fate:before {
+    display: none;
+  }
+  .verdict .choices {
+    gap: 6px;
+  }
+  .fate small {
+    font-size: 9px;
+  }
+  .taps .reply {
+    max-height: 65svh;
+  }
+  .taps .reply .choices button {
+    min-height: 34px;
+  }
+  .choices {
+    gap: 4px 12px;
+  }
+}
+@media (max-height: 600px) {
+  #drum {
+    margin: 45px auto;
+  }
+  #beats {
+    padding: 26px 14px 16px;
+  }
+  #beats h2 {
+    margin: 4px 0;
+  }
+}
+.unlock:disabled {
+  pointer-events: none;
+  opacity: 0.82;
+  cursor: default;
+}

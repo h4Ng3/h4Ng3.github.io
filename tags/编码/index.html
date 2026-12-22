@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://giscus.app/client.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app https://music.163.com; media-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>编码 · h4Ng3</title>
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script src="/mode.js"></script>
+<link rel="stylesheet" href="/phase.css"><link rel="stylesheet" href="/editions.css"><link rel="stylesheet" href="/math/katex.min.css">
+<script defer src="/math/katex.min.js"></script><script defer src="/math/auto-render.min.js"></script><script defer src="/folds.js"></script><link rel="stylesheet" href="/folds.css"><script defer src="/phase.js"></script><link rel="stylesheet" href="/moon.css"><script defer src="/moon.js"></script><link rel="stylesheet" href="/decisions.css"><script defer src="/night.js"></script><script defer src="/terminal.js"></script><link rel="stylesheet" href="/terminal.css"><script defer src="/perfect.js"></script><link rel="stylesheet" href="/resume.css"><link rel="stylesheet" href="/records.css"><meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 8 4a9.3 9.3 0 1 0 11 12M17 2v8m-4-4h8"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></symbol><symbol id="i-term" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M8 16h13"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+</defs></svg>
+
+<header><a class="logo" href="/"><svg aria-hidden="true"><use href="#i-moon"/></svg>h4Ng3</a>
+<nav><a href="/">首页</a><a href="/blog/">文章</a><a href="/roadmap/">逆向</a><a href="/life/">日常</a><a href="/about/">关于</a></nav>
+<div class="tools"><button data-action="search" aria-label="搜索" title="搜索  /"><svg aria-hidden="true"><use href="#i-search"/></svg></button><button data-action="term" aria-label="终端" title="终端  `"><svg aria-hidden="true"><use href="#i-term"/></svg></button><button data-action="moon" aria-label="切换明暗" title="切换明暗"><svg aria-hidden="true"><use href="#i-moon"/></svg></button><button data-action="menu" aria-label="全部栏目" title="全部栏目"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div></header>
+<div id="progress"></div>
+<main><section class="banner sky"><img src="/media/sky.webp" alt=""><div><em>Index</em>
+<h1>编码</h1></div></section>
+<section class="wide inner">
+<div class="cloud"><a href="/blog/">全部</a><a href="/roadmap/">逆向</a><a href="/ctf/">CTF</a><a href="/game-security/">游戏安全</a><a href="/categories/">分类</a><a href="/tags/">标签</a></div>
+<div class="tracks">
+<a class="track" href="/2026/12/13/re-basics-2-crypto/"><img alt="" loading="lazy" src="/media/light-sm.webp">
+<div><small>2026.12.13　7 min　逆向</small>
+<h3>逆向基础 2 · 加密与编码的识别</h3><p>凯撒、异或、Base64、RC4、TEA、AES：看到一段看不懂的数据，怎么判断它用了什么。</p></div><i>↗</i></a></div>
+<div class="cloud"></div>
+</section>
+
+</main>
+<footer><a href="/">☾　h4Ng3</a><a target="_blank" rel="noopener" href="https://github.com/h4Ng3">GitHub ↗</a><a href="/atom.xml">RSS</a><a href="/archives/">归档</a><a href="/friends/">友链</a><a href="/resume/">简历</a><button data-action="top">回到顶部 ↑</button></footer>
+<aside id="records" hidden aria-label="唱片室">
+  <button id="restore-record" hidden aria-label="展开唱片室">♫</button>
+  <section id="record-sheet">
+    <div class="rec-head"><strong>唱片室</strong>
+      <button id="find-record" aria-label="搜索曲目" title="搜索曲目" aria-controls="record-search" aria-expanded="false"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button id="fold-record" aria-label="收起唱片室">－</button>
+      <button id="stop-record" aria-label="停止并关闭唱片室">×</button>
+    </div>
+    <button id="clear-origin" hidden aria-label="取消本家筛选"></button>
+    <div id="record-search" hidden>
+      <input type="search" id="record-query" aria-label="搜歌名、歌手或本家" placeholder="搜歌名、歌手或本家…" autocomplete="off" maxlength="80">
+      <div id="record-matches"></div>
+    </div>
+    <div id="liner">
+      <div class="rec-picker">
+        <div class="rec-title" aria-hidden="true"></div>
+        <select aria-label="选择歌曲">
+        <option data-origin="In Falsus" data-song="▓ (tokonagi)" data-artist="∞" value="3466364384">▓ (tokonagi) · ∞</option>
+        <option data-origin="Arcaea" data-song="Parallax" data-artist="xi / ak+q" value="3456686847">Parallax · xi / ak+q</option>
+        <option data-origin="maimai" data-song="Ref:rain (for 7th Heaven)" data-artist="カモメサノエレクトリックオーケストラ / Limonène / kamome sano / 月島春果" value="2752280109">Ref:rain (for 7th Heaven) · カモメサノエレクトリックオーケストラ / Limonène / kamome sano / 月島春果</option>
+        <option data-origin="maimai" data-song="Believe the Rainbow" data-artist="平田祥一郎 / 新谷早苗" value="1915307839">Believe the Rainbow · 平田祥一郎 / 新谷早苗</option>
+        <option data-origin="maimai" data-song="AFTER PANDORA" data-artist="削除" value="1962425055">AFTER PANDORA · 削除</option>
+        <option data-origin="maimai" data-song="ヨミビトシラズ" data-artist="kamome sano / 月島春果" value="2110359752">ヨミビトシラズ · kamome sano / 月島春果</option>
+        <option data-origin="Phigros" data-song="ハテ" data-artist="rN / Frums" value="3444452494">ハテ · rN / Frums</option>
+        <option data-origin="Phigros" data-song="Message" data-artist="くるぶっこちゃん" value="3444183581">Message · くるぶっこちゃん</option>
+        <option data-origin="Phigros" data-song="Desultory Signals" data-artist="technoplanet" value="3443796005">Desultory Signals · technoplanet</option>
+        <option data-origin="Angel’s Artwork" data-song="True Home, True World" data-artist="816ThreeNumbers" value="1923021802">True Home, True World · 816ThreeNumbers</option>
+        <option data-origin="Phigros" data-song="Exoplanetary Mirage" data-artist="かめりあ" value="3441408155">Exoplanetary Mirage · かめりあ</option>
+        <option data-origin="Phigros" data-song="Entrance to the Chaos" data-artist="打打だいず / siromaru" value="3441240012">Entrance to the Chaos · 打打だいず / siromaru</option>
+        <option data-origin="BMS · BOFU2017" data-song="About The Universe (2019 Remaster)" data-artist="SOTUI / MIssionary" value="1363297693">About The Universe (2019 Remaster) · SOTUI / MIssionary</option>
+        <option data-origin="打打だいず × Tanchiky × からめる" data-song="QUATTUORUX (feat. からめる)" data-artist="Tanchiky / 打打だいず / からめる" value="2141341020">QUATTUORUX (feat. からめる) · Tanchiky / 打打だいず / からめる</option>
+        <option data-origin="maimai" data-song="Latent Kingdom (Extended)" data-artist="Laur / 大国奏音" value="2641534859">Latent Kingdom (Extended) · Laur / 大国奏音</option>
+        <option data-origin="打打だいず × Tanchiky × uma × モリモリあつし" data-song="MYTH Re：LEASE (feat. uma &amp; モリモリあつし)" data-artist="打打だいず / Tanchiky / uma / モリモリあつし" value="2689874282">MYTH Re：LEASE (feat. uma &amp; モリモリあつし) · 打打だいず / Tanchiky / uma / モリモリあつし</option>
+        <option data-origin="Arcaea" data-song="Ember" data-artist="無力P / siqlo / Tia" value="3433451974">Ember · 無力P / siqlo / Tia</option>
+        <option data-origin="Arcaea" data-song="Cataclysm Cry" data-artist="濵田有共" value="3440479661">Cataclysm Cry · 濵田有共</option>
+        <option data-origin="Arcaea" data-song="Balor" data-artist="Redsign" value="3436001633">Balor · Redsign</option>
+        <option data-origin="Arcaea" data-song="DREAD AREA" data-artist="打打だいず / Ashrount" value="3434687521">DREAD AREA · 打打だいず / Ashrount</option>
+        <option data-origin="Arcaea" data-song="Riven Pilgrimage" data-artist="rejection / Supire / Eili" value="3426079306">Riven Pilgrimage · rejection / Supire / Eili</option>
+        <option data-origin="Arcaea" data-song="DEINOS PHAINEIN" data-artist="Blacklolita / Juggernaut." value="3431729717">DEINOS PHAINEIN · Blacklolita / Juggernaut.</option>
+        <option data-origin="Arcaea" data-song="Arcana Eden" data-artist="Laur / Team Grimoire / 削除" value="1962493473">Arcana Eden · Laur / Team Grimoire / 削除</option>
+        <option data-origin="Arcaea" data-song="Arcahv" data-artist="Feryquitous" value="1460660311">Arcahv · Feryquitous</option>
+        <option data-origin="Beat Saber World Cup 2023" data-song="Everlasting Eternity" data-artist="Ludicin" value="2085424800">Everlasting Eternity · Ludicin</option>
+        <option data-origin="Orzmic" data-song="Sphalerite" data-artist="CS4W / RYOQUCHA" value="2722325977">Sphalerite · CS4W / RYOQUCHA</option>
+        <option data-origin="绝区零" data-song="ReDreaming Angel 复梦天使" data-artist="三Z-STUDIO / HOYO-MiX" value="3343287820">ReDreaming Angel 复梦天使 · 三Z-STUDIO / HOYO-MiX</option>
+        <option data-origin="Lanota" data-song="Vengeance of the &#34;V&#34;" data-artist="Laur" value="3416382304">Vengeance of the &#34;V&#34; · Laur</option>
+        <option data-origin="Phigros" data-song="Der Schneid" data-artist="Ωμεγα" value="3416330354">Der Schneid · Ωμεγα</option>
+        <option data-origin="maimai" data-song="Excalibur ～Revived resolution～" data-artist="Project Grimoire" value="1915306851">Excalibur ～Revived resolution～ · Project Grimoire</option>
+        <option data-origin="maimai" data-song="氷滅の135小節" data-artist="大国奏音" value="2673706655">氷滅の135小節 · 大国奏音</option>
+        <option data-origin="maimai" data-song="Cryptarithm" data-artist="削除" value="3362599890">Cryptarithm · 削除</option>
+        <option data-origin="maimai" data-song="Latent Kingdom" data-artist="Laur / 大国奏音" value="3362599845">Latent Kingdom · Laur / 大国奏音</option>
+        <option data-origin="maimai" data-song="Fraq" data-artist="owl*tree / べんざ" value="3362600881">Fraq · owl*tree / べんざ</option>
+        <option data-origin="maimai" data-song="Regulus" data-artist="お月さま交響曲" value="1962399296">Regulus · お月さま交響曲</option>
+        <option data-origin="れるりり" data-song="脳漿炸裂ガール" data-artist="初音ミク / GUMI / れるりり" value="29124079">脳漿炸裂ガール · 初音ミク / GUMI / れるりり</option>
+        <option data-origin="maimai" data-song="系ぎて" data-artist="Rintaro Soma" value="2134851870">系ぎて · Rintaro Soma</option>
+        <option data-origin="maimai" data-song="Aegisfortia" data-artist="お月さま交響曲" value="3418573361">Aegisfortia · お月さま交響曲</option>
+        <option data-origin="Arcaea" data-song="Undying Macula" data-artist="Ashrount" value="2753236818">Undying Macula · Ashrount</option>
+        <option data-origin="Arcaea" data-song="Lament Rain" data-artist="打打だいず / Ashrount" value="2648894511">Lament Rain · 打打だいず / Ashrount</option>
+        <option data-origin="Arcaea" data-song="Ember" data-artist="Powerless" value="3428331108">Ember · Powerless</option>
+        <option data-origin="Orzmic" data-song="Le Porteur d&#39;Ombre" data-artist="黒皇帝 / AKA" value="2061373391">Le Porteur d&#39;Ombre · 黒皇帝 / AKA</option>
+        <option data-origin="Arcaea" data-song="Designant." data-artist="名乗る名が無い" value="2654771655">Designant. · 名乗る名が無い</option>
+        <option data-origin="CHUNITHM" data-song="Aether Crest: Celestial" data-artist="水野健治 / void (Mournfinale)" value="2679719927">Aether Crest: Celestial · 水野健治 / void (Mournfinale)</option>
+        <option data-origin="BMS · G2R2018" data-song="Destr0yer" data-artist="削除 / Nikki Simmons" value="1403449766">Destr0yer · 削除 / Nikki Simmons</option>
+        <option data-origin="孤独摇滚！" data-song="転がる岩、君に朝が降る" data-artist="結束バンド" value="2003496765">転がる岩、君に朝が降る · 結束バンド</option>
+        <option data-origin="Arcaea" data-song="Testify" data-artist="void (Mournfinale) / 星熊南巫" value="1965912564">Testify · void (Mournfinale) / 星熊南巫</option>
+        <option data-origin="孤独摇滚！" data-song="カラカラ" data-artist="結束バンド" value="1988861403">カラカラ · 結束バンド</option>
+        <option data-origin="osu!mania 7K 世界杯 2025" data-song="Lost Requiem" data-artist="Ludicin" value="2687831947">Lost Requiem · Ludicin</option>
+        <option data-origin="超时空辉夜姬！" data-song="私は、わたしの事が好き。" data-artist="HoneyWorks / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340113698">私は、わたしの事が好き。 · HoneyWorks / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="灰の羽搏" data-song="Gray Heaven" data-artist="かめりあ" value="2021425929">Gray Heaven · かめりあ</option>
+        <option data-origin="超时空辉夜姬！" data-song="瞬間、シンフォニー。" data-artist="40mP / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340113701">瞬間、シンフォニー。 · 40mP / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="主播女孩重度依赖" data-song="INTERNET YAMERO" data-artist="NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81" value="2029212574">INTERNET YAMERO · NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81</option>
+        <option data-origin="オンゲキ" data-song="MarbleBlue." data-artist="MisoilePunch♪" value="2120441947">MarbleBlue. · MisoilePunch♪</option>
+        <option data-origin="孤独摇滚！" data-song="星座になれたら" data-artist="結束バンド" value="2003496380">星座になれたら · 結束バンド</option>
+        <option data-origin="SOUND VOLTEX" data-song="SuddeИDeath" data-artist="xi / モリモリあつし" value="2144286138">SuddeИDeath · xi / モリモリあつし</option>
+        <option data-origin="超时空辉夜姬！" data-song="ray (超かぐや姫！ Version)" data-artist="かぐや(cv.夏吉ゆうこ) / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340114786">ray (超かぐや姫！ Version) · かぐや(cv.夏吉ゆうこ) / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="Ex-Otogibanashi (Anime ver.)" data-artist="ryo (supercell) / 夏吉ゆうこ / 早見沙織" value="3340107500">Ex-Otogibanashi (Anime ver.) · ryo (supercell) / 夏吉ゆうこ / 早見沙織</option>
+        <option data-origin="超时空辉夜姬！" data-song="Remember" data-artist="yuigot / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340112781">Remember · yuigot / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="ワールドイズマイン (Anime ver.) [CPK! Remix]" data-artist="ryo (supercell) / 夏吉ゆうこ / 早見沙織" value="3340107499">ワールドイズマイン (Anime ver.) [CPK! Remix] · ryo (supercell) / 夏吉ゆうこ / 早見沙織</option>
+        <option data-origin="主播女孩重度依赖" data-song="INTERNET OVERDOSE" data-artist="NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81" value="1840401436">INTERNET OVERDOSE · NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81</option>
+        <option data-origin="超时空辉夜姬！" data-song="星降る海" data-artist="Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340112782">星降る海 · Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="Lanota" data-song="Immaculate" data-artist="ぺのれり" value="2695992492">Immaculate · ぺのれり</option>
+        <option data-origin="サツキ" data-song="メズマライザー (feat. 初音ミク&amp;重音テト)" data-artist="サツキ / 初音ミク / 重音テト" value="2153390036">メズマライザー (feat. 初音ミク&amp;重音テト) · サツキ / 初音ミク / 重音テト</option>
+        <option data-origin="CHUNITHM" data-song="テリトリーバトル" data-artist="ツユ" value="1860937248">テリトリーバトル · ツユ</option>
+        <option data-origin="maimai" data-song="Xaleid◆scopiX" data-artist="xi" value="2729619517">Xaleid◆scopiX · xi</option>
+        <option data-origin="超时空辉夜姬！" data-song="Reply" data-artist="livetune / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340114785">Reply · livetune / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="WACCA" data-song="Knight Rider" data-artist="USAO" value="1460682349">Knight Rider · USAO</option>
+        <option data-origin="EndCat-终猫" data-song="星相运轨-The End of Time-" data-artist="EndCat-终猫" value="1956794669">星相运轨-The End of Time- · EndCat-终猫</option>
+        <option data-origin="孤独摇滚！" data-song="フラッシュバッカー" data-artist="結束バンド" value="2003496927">フラッシュバッカー · 結束バンド</option>
+        <option data-origin="Arcaea" data-song="多次元宇宙融合論" data-artist="TAKIO / つぐ" value="2730252024">多次元宇宙融合論 · TAKIO / つぐ</option>
+        <option data-origin="超时空辉夜姬！" data-song="ハッピーシンセサイザ (Cover)" data-artist="かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340112784">ハッピーシンセサイザ (Cover) · かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="メルト (かぐや ver.) [CPK! Remix]" data-artist="ryo (supercell) / 夏吉ゆうこ" value="3340107497">メルト (かぐや ver.) [CPK! Remix] · ryo (supercell) / 夏吉ゆうこ</option>
+        <option data-origin="EZ2DJ" data-song="神威" data-artist="TJ.hangneil" value="1966731380">神威 · TJ.hangneil</option>
+        <option data-origin="maimai" data-song="World&#39;s end BLACKBOX" data-artist="打打だいず" value="2725300561">World&#39;s end BLACKBOX · 打打だいず</option>
+        <option data-origin="maimai" data-song="7 Wonders" data-artist="削除" value="3359696451">7 Wonders · 削除</option>
+        <option data-origin="maimai" data-song="躯樹の墓守" data-artist="庭師 / Aoi" value="2110359751">躯樹の墓守 · 庭師 / Aoi</option>
+        <option data-origin="Rotaeno" data-song="翠杜" data-artist="庭師 / Aoi" value="2600757405">翠杜 · 庭師 / Aoi</option>
+        <option data-origin="maimai" data-song="宙天" data-artist="t+pazolite / かねこちはる" value="2676308767">宙天 · t+pazolite / かねこちはる</option>
+        <option data-origin="Arcaea" data-song="PRAGMATISM -RESURRECTION-" data-artist="Laur" value="1907125216">PRAGMATISM -RESURRECTION- · Laur</option>
+        <option data-origin="maimai" data-song="Oshama Scramble!" data-artist="t+pazolite" value="1962446272">Oshama Scramble! · t+pazolite</option>
+        <option data-origin="CHUNITHM" data-song="エンドマークに希望と涙を添えて" data-artist="cosMo@暴走P" value="1824863814">エンドマークに希望と涙を添えて · cosMo@暴走P</option>
+        <option data-origin="オンゲキ" data-song="LAMIA" data-artist="BlackY" value="1905671476">LAMIA · BlackY</option>
+      <option data-song="月轮" data-origin="本地曲目" value="local-0">月轮</option><option data-song="雨停之前" data-origin="本地曲目" value="local-1">雨停之前</option><option data-song="玻璃花" data-origin="本地曲目" value="local-2">玻璃花</option></select>
+      </div>
+      <div class="rec-credit"><span id="record-artist"></span><button id="record-origin" aria-controls="record-search"></button></div>
+      <div class="rec-transport">
+        <button id="previous-record">‹ 上一首</button>
+        <button id="shuffle-record">随机一首 ⤨</button>
+        <button id="next-record">下一首 ›</button>
+      </div>
+    </div>
+    <div id="local-slot" hidden></div><div id="cloud-frame"></div>
+    <div class="rec-foot"><a  target="_blank" rel="noopener noreferrer">原曲 ↗</a><button id="reload-record">重新加载</button></div>
+  </section>
+</aside>
+<aside id="audioBar" data-list="[[&#34;月轮&#34;,&#34;clock&#34;,&#34;nocturne&#34;],[&#34;雨停之前&#34;,&#34;rain&#34;,&#34;shower&#34;],[&#34;玻璃花&#34;,&#34;bloom&#34;,&#34;petal&#34;]]">
+<button data-action="records" aria-label="打开唱片室"><img id="disc" alt="" src="/media/clock-sm.webp"><span id="song">唱片室</span></button></aside>
+<dialog id="panel"><button data-action="close" aria-label="关闭">×</button>
+<section id="menu" hidden><div class="versions"><a href="/?v=1">01 月轮</a><a href="/?v=2">02 花信</a><a href="/?v=3">03 倒影</a><a href="/?v=4">04 试听</a></div><a href="/">首页</a><a href="/blog/">全部文章</a><a href="/roadmap/">逆向基础</a><a href="/ctf/">CTF</a><a href="/game-security/">游戏安全</a><a href="/life/">日常</a><a href="/friends/">朋友</a><a href="/about/">关于我</a><a href="/resume/">简历</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a></section>
+<section id="search" hidden><input aria-label="搜索文章" placeholder="搜文章、标签或正文…" id="query" maxlength="100" autocomplete="off"><div class="search-guide">空格组合关键词　↑ ↓ 选择　回车阅读</div><div id="results"></div></section>
+<section id="term" hidden data-count="16" data-gifts="[&#34;&#34;,&#34;&#34;,&#34;&#34;]"><div class="termTop"><i></i> h4Ng3　/　local <small>TTY 03</small></div><div class="airfield" aria-hidden="true">
+<svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#11172f"/><stop offset=".53" stop-color="#353965"/>
+      <stop offset=".83" stop-color="#a86c86"/><stop offset="1" stop-color="#ffa885"/>
+    </linearGradient>
+    <pattern id="windows" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="2" fill="#ecb694"/></pattern>
+    <pattern id="lamps" width="22" height="3" patternUnits="userSpaceOnUse"><circle cx="2" cy="1" r="1" fill="#b0eaed"/></pattern>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H640V120H0Z"/>
+  <circle cx="239" cy="62" r="0.57" fill="#fff" opacity="0.43"/><circle cx="478" cy="51" r="0.79" fill="#fff" opacity="0.56"/><circle cx="78" cy="46" r="0.35" fill="#fff" opacity="0.69"/><circle cx="317" cy="47" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="556" cy="54" r="0.79" fill="#fff" opacity="0.3"/><circle cx="156" cy="67" r="0.35" fill="#fff" opacity="0.43"/><circle cx="395" cy="7" r="0.57" fill="#fff" opacity="0.56"/><circle cx="634" cy="32" r="0.79" fill="#fff" opacity="0.69"/><circle cx="234" cy="63" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="473" cy="21" r="0.57" fill="#fff" opacity="0.3"/><circle cx="73" cy="64" r="0.79" fill="#fff" opacity="0.43"/><circle cx="312" cy="34" r="0.35" fill="#fff" opacity="0.56"/><circle cx="551" cy="10" r="0.57" fill="#fff" opacity="0.69"/><circle cx="151" cy="71" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="390" cy="59" r="0.35" fill="#fff" opacity="0.3"/><circle cx="629" cy="53" r="0.57" fill="#fff" opacity="0.43"/><circle cx="229" cy="53" r="0.79" fill="#fff" opacity="0.56"/><circle cx="468" cy="59" r="0.35" fill="#fff" opacity="0.69"/><circle cx="68" cy="71" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="307" cy="10" r="0.79" fill="#fff" opacity="0.3"/><circle cx="546" cy="34" r="0.35" fill="#fff" opacity="0.43"/><circle cx="146" cy="64" r="0.57" fill="#fff" opacity="0.56"/><circle cx="385" cy="21" r="0.79" fill="#fff" opacity="0.69"/><circle cx="624" cy="63" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="224" cy="32" r="0.57" fill="#fff" opacity="0.3"/><circle cx="463" cy="7" r="0.79" fill="#fff" opacity="0.43"/><circle cx="63" cy="67" r="0.35" fill="#fff" opacity="0.56"/><circle cx="302" cy="54" r="0.57" fill="#fff" opacity="0.69"/><circle cx="541" cy="47" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="141" cy="46" r="0.35" fill="#fff" opacity="0.3"/><circle cx="380" cy="51" r="0.57" fill="#fff" opacity="0.43"/><circle cx="619" cy="62" r="0.79" fill="#fff" opacity="0.56"/><circle cx="219" cy="0" r="0.35" fill="#fff" opacity="0.69"/><circle cx="458" cy="23" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="58" cy="52" r="0.79" fill="#fff" opacity="0.3"/><circle cx="297" cy="8" r="0.35" fill="#fff" opacity="0.43"/><circle cx="536" cy="49" r="0.57" fill="#fff" opacity="0.56"/><circle cx="136" cy="17" r="0.79" fill="#fff" opacity="0.69"/><circle cx="375" cy="70" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="614" cy="50" r="0.57" fill="#fff" opacity="0.3"/><circle cx="214" cy="36" r="0.79" fill="#fff" opacity="0.43"/><circle cx="453" cy="28" r="0.35" fill="#fff" opacity="0.56"/><circle cx="53" cy="26" r="0.57" fill="#fff" opacity="0.69"/><circle cx="292" cy="30" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="531" cy="40" r="0.35" fill="#fff" opacity="0.3"/><circle cx="131" cy="56" r="0.57" fill="#fff" opacity="0.43"/>
+  <circle cx="448" cy="45" r="17" fill="#ffeaca"/><circle cx="448" cy="45" r="23" fill="#fbd7ae" opacity=".08"/>
+  <path fill="#777199" opacity=".7" d="M230 70l63-5 7-3 26 1 8 2 51 2-92 1zM404 49l41-3 35 2 42 4-69-2z"/>
+  <path fill="#494765" d="M0 85l83 12 53-17 24 3 43-6 29 4 51 13 49-7 16-5 28 7 72-15 67 16 68-16 57 10v36H0z"/>
+  <g fill="#252741"><rect x="0" y="87" width="17" height="18"/><rect x="16" y="94" width="17" height="18"/><rect x="32" y="101" width="17" height="18"/><rect x="48" y="93" width="17" height="18"/><rect x="64" y="100" width="17" height="18"/><rect x="80" y="92" width="17" height="18"/><rect x="96" y="99" width="17" height="18"/><rect x="112" y="91" width="17" height="18"/><rect x="128" y="98" width="17" height="18"/><rect x="144" y="90" width="17" height="18"/><rect x="160" y="97" width="17" height="18"/><rect x="176" y="89" width="17" height="18"/><rect x="192" y="96" width="17" height="18"/><rect x="208" y="88" width="17" height="18"/><rect x="224" y="95" width="17" height="18"/><rect x="240" y="87" width="17" height="18"/><rect x="256" y="94" width="17" height="18"/><rect x="272" y="101" width="17" height="18"/><rect x="288" y="93" width="17" height="18"/><rect x="304" y="100" width="17" height="18"/><rect x="320" y="92" width="17" height="18"/><rect x="336" y="99" width="17" height="18"/><rect x="352" y="91" width="17" height="18"/><rect x="368" y="98" width="17" height="18"/><rect x="384" y="90" width="17" height="18"/><rect x="400" y="97" width="17" height="18"/><rect x="416" y="89" width="17" height="18"/><rect x="432" y="96" width="17" height="18"/><rect x="448" y="88" width="17" height="18"/><rect x="464" y="95" width="17" height="18"/><rect x="480" y="87" width="17" height="18"/><rect x="496" y="94" width="17" height="18"/><rect x="512" y="101" width="17" height="18"/><rect x="528" y="93" width="17" height="18"/><rect x="544" y="100" width="17" height="18"/><rect x="560" y="92" width="17" height="18"/><rect x="576" y="99" width="17" height="18"/><rect x="592" y="91" width="17" height="18"/><rect x="608" y="98" width="17" height="18"/><rect x="624" y="90" width="17" height="18"/></g>
+  <g fill="#12182f">
+    <path d="M0 99h640v21H0zM330 101V89h32v-5h18v6h43v10zM480 99V89h70v12z"/>
+    <path d="M527 100V63l-6-5-4-11h4v-4h10V20h2v23h11v4h4l-4 11-6 5v37z"/>
+    <path d="M521 50h23l-2 6h-19zM333 92h88v4h-88zM490 92h29v3h-29z" fill="url(#windows)"/>
+    <circle class="beacon" cx="532" cy="20" r="1.7" fill="#ff8369"/>
+    <path d="M0 104h640v3H0z" fill="url(#lamps)"/>
+    <path d="M0 112h640v2H0z" fill="url(#lamps)" opacity=".4"/>
+    <g class="arrival"><path fill="#ffd8ac" d="M0 0l17-1 8-8 2 1-4 7 12 1 5-3h2l-3 5-33 1z"/></g>
+  </g>
+</svg>
+<div><b>03</b><span>候机厅<br><time></time>　LOCAL</span></div></div><div id="log" role="log" aria-label="终端记录" tabindex="0"></div><form><label>h4Ng3@blog:~$ <input id="cmd" aria-label="终端指令" spellcheck="false" autocapitalize="none" enterkeyhint="send" maxlength="120" aria-label="终端命令" autocomplete="off" spellcheck="false"></label><button aria-label="执行指令">↵</button></form>
+<div id="tty-actions"></div>
+<div id="tty-pad" hidden><label for="scratch">便笺 · 仅在本机保存</label><button type="button">收起 ↑</button><textarea id="scratch" rows="3" maxlength="2000" placeholder="随手记点线索…" spellcheck="false"></textarea></div></section>
+<section id="zoom" hidden><img alt=""></section></dialog><dialog id="beats"><button class="dismiss" aria-label="关闭挑战">×</button><em>Moonbeat</em><h2>接住八拍</h2><p>听四拍预备。光圈缩到金环时，点圆心或按空格。</p><button id="drum">开始</button><div id="keys" hidden><button aria-label="音符 1">1</button><button aria-label="音符 2">2</button><button aria-label="音符 3">3</button></div><p id="grade" aria-live="polite">0 / 8</p><div id="modes"></div></dialog></body></html>

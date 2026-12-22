@@ -1,288 +1,220 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>h4Ng3的网安笔记 - 逆向 / CTF / 二进制安全</title><meta name="author" content="h4Ng3"><meta name="copyright" content="h4Ng3"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="记录逆向、CTF 与二进制安全的学习过程。">
-<meta property="og:type" content="website">
-<meta property="og:title" content="h4Ng3的网安笔记">
-<meta property="og:url" content="https://h4ng3.github.io/index.html">
-<meta property="og:site_name" content="h4Ng3的网安笔记">
-<meta property="og:description" content="记录逆向、CTF 与二进制安全的学习过程。">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://h4ng3.github.io/img/avatar.png">
-<meta property="article:author" content="h4Ng3">
-<meta property="article:tag" content="逆向,CTF,网络安全,二进制">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://h4ng3.github.io/img/avatar.png"><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "h4Ng3的网安笔记",
-  "alternateName": [
-    "逆向 / CTF / 二进制安全",
-    "h4ng3.github.io"
-  ],
-  "url": "https://h4ng3.github.io/"
-}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://h4ng3.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        try {
-          const data = { value }
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://giscus.app/client.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://giscus.app https://music.163.com; media-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>h4Ng3的网安笔记 · h4Ng3</title>
+<link rel="icon" href="/img/favicon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml">
+<script src="/mode.js"></script>
+<link rel="stylesheet" href="/phase.css"><link rel="stylesheet" href="/editions.css"><link rel="stylesheet" href="/math/katex.min.css">
+<script defer src="/math/katex.min.js"></script><script defer src="/math/auto-render.min.js"></script><script defer src="/folds.js"></script><link rel="stylesheet" href="/folds.css"><script defer src="/phase.js"></script><link rel="stylesheet" href="/moon.css"><script defer src="/moon.js"></script><link rel="stylesheet" href="/decisions.css"><script defer src="/night.js"></script><script defer src="/terminal.js"></script><link rel="stylesheet" href="/terminal.css"><script defer src="/perfect.js"></script><link rel="stylesheet" href="/resume.css"><link rel="stylesheet" href="/records.css"><meta name="generator" content="Hexo 8.1.2"></head>
+<body>
+<svg style="display:none"><defs>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 8 4a9.3 9.3 0 1 0 11 12M17 2v8m-4-4h8"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></symbol><symbol id="i-term" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M8 16h13"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+</defs></svg>
 
-          if (ttl != null) {
-            data.expiry = Date.now() + ttl * 86400000
-          }
+<header><a class="logo" href="/"><svg aria-hidden="true"><use href="#i-moon"/></svg>h4Ng3</a>
+<nav><a href="/">首页</a><a href="/blog/">文章</a><a href="/roadmap/">逆向</a><a href="/life/">日常</a><a href="/about/">关于</a></nav>
+<div class="tools"><button data-action="search" aria-label="搜索" title="搜索  /"><svg aria-hidden="true"><use href="#i-search"/></svg></button><button data-action="term" aria-label="终端" title="终端  `"><svg aria-hidden="true"><use href="#i-term"/></svg></button><button data-action="moon" aria-label="切换明暗" title="切换明暗"><svg aria-hidden="true"><use href="#i-moon"/></svg></button><button data-action="menu" aria-label="全部栏目" title="全部栏目"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div></header>
+<div id="progress"></div>
+<main><section class="hero" data-scene="0" data-default="1">
+<picture><source media="(max-width:700px)" srcset="/media/mobile.webp"><img fetchpriority="high" src="/media/clock.webp" alt=""></picture><div class="clock-layer" aria-hidden="true">
+<svg class="clock-face" viewBox="0 0 1500 1006" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clipPath id="silhouette"><path clip-rule="evenodd" d="M1023 105 Q1002 94 1012 55 Q1009 84 1035 97 Q1083 85 1086 145 Q1100 120 1096 89 Q1119 145 1061 175 C1016 211 955 226 1010 278 L1011 253 1001 266 1014 247 1049 220 1060 223 Q1083 217 1098 257 L1119 238 Q1118 253 1108 262 L1146 259 1114 280 C1165 316 1255 319 1245 259 Q1202 238 1190 273 Q1182 248 1242 235 C1298 309 1154 351 1120 299 L1137 328 Q1203 382 1276 302 Q1222 159 1358 136 Q1372 133 1372 148 L1396 176 Q1425 143 1387 148 L1410 136 1424 164 Q1384 207 1354 150 Q1256 175 1287 279 L1298 244 1292 281 C1337 364 1378 396 1230 445 Q1168 437 1119 375 L1117 387 1078 311 1061 317 1070 320 1087 325 1095 346 1111 403 Q1139 396 1134 432 L1143 448 1153 453 1226 451 1284 476 1331 458 C1390 381 1364 319 1451 349 Q1465 376 1484 328 Q1462 380 1430 408 Q1440 360 1379 407 L1402 416 Q1397 459 1337 505 L1326 531 1300 541 1296 551 1280 559 1269 613 1242 635 1236 649 Q1190 664 1143 616 L1120 550 1114 569 1086 592 1080 588 1069 593 1060 587 1056 594 1039 595 1030 565 1025 556 996 584 Q1018 617 1029 689 L1035 709 1055 725 1041 722 Q1041 770 1011 775 L1022 757 1021 713 Q1005 657 978 620 Q953 675 936 709 L950 696 929 723 921 742 929 762 927 792 918 777 Q873 835 863 825 L886 778 902 743 Q909 692 934 626 L946 570 Q920 550 939 531 L931 519 955 502 966 495 962 463 Q980 454 1001 409 L993 411 1000 399 1001 385 Q982 365 1011 339 Q981 363 975 342 L986 349 1007 334 Q978 337 981 324 Q979 306 963 312 Q980 298 986 317 Q990 331 1007 328 L1004 318 1016 307 1028 317 1016 299 C983 291 942 216 974 197 Q1116 123 997 129 L958 141 Q988 119 1023 105 Z M1075 377 L1058 400 1075 393 1083 408 1089 409Z M1160 373 Q1190 418 1225 438 Q1309 421 1275 311 L1226 373 Q1192 378 1160 373 Z"/></clipPath>
+<radialGradient id="aura"><stop stop-color="#bb9bff" stop-opacity=".29"/><stop offset="1" stop-color="#ae83ff" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="1100" cy="407" r="385" fill="url(#aura)" stroke="none"/>
+<g transform="translate(1082 428)" stroke="#ffdfad" opacity=".65">
+<circle r="289" stroke-width=".8"/><circle r="306" stroke-width=".7" stroke-dasharray="2 12"/>
+<path transform="rotate(0)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(6)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(12)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(18)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(24)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(30)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(36)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(42)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(48)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(54)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(60)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(66)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(72)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(78)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(84)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(90)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(96)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(102)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(108)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(114)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(120)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(126)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(132)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(138)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(144)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(150)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(156)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(162)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(168)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(174)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(180)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(186)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(192)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(198)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(204)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(210)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(216)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(222)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(228)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(234)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(240)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(246)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(252)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(258)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(264)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(270)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(276)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(282)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(288)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(294)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(300)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(306)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(312)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(318)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(324)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(330)" d="M0 -294V-316" stroke-width="2.1"/><path transform="rotate(336)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(342)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(348)" d="M0 -294V-301" stroke-width="1"/><path transform="rotate(354)" d="M0 -294V-301" stroke-width="1"/>
+<path class="hour-hand" d="M0 17V-163" stroke-width="4"/><path class="minute-hand" d="M0 28V-241" stroke-width="2"/>
+</g>
+<image class="cut" width="1500" height="1006" preserveAspectRatio="none" clip-path="url(#silhouette)" href="/media/clock.webp"/>
+</svg></div>
 
-          localStorage.setItem(key, JSON.stringify(data))
-        } catch (e) {
-          console.error(e)
-        }
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return
+<button class="vinyl" aria-label="打开唱片室" data-action="records"></button>
+<div class="stars"><b style="left:37%;top:63%;animation-delay:-0.47s;font-size:12px">✦</b><b style="left:74%;top:30%;animation-delay:-0.94s;font-size:16px">✦</b><b style="left:12%;top:93%;animation-delay:-1.41s;font-size:20px">✦</b><b style="left:49%;top:60%;animation-delay:-1.88s;font-size:24px">✦</b><b style="left:86%;top:27%;animation-delay:-2.3499999999999996s;font-size:8px">✦</b><b style="left:24%;top:90%;animation-delay:-2.82s;font-size:12px">✦</b><b style="left:61%;top:57%;animation-delay:-3.29s;font-size:16px">✦</b><b style="left:98%;top:24%;animation-delay:-3.76s;font-size:20px">✦</b><b style="left:36%;top:87%;animation-delay:-4.2299999999999995s;font-size:24px">✦</b><b style="left:73%;top:54%;animation-delay:-4.699999999999999s;font-size:8px">✦</b><b style="left:11%;top:21%;animation-delay:-5.17s;font-size:12px">✦</b><b style="left:48%;top:84%;animation-delay:-5.64s;font-size:16px">✦</b><b style="left:85%;top:51%;animation-delay:-6.109999999999999s;font-size:20px">✦</b><b style="left:23%;top:18%;animation-delay:-6.58s;font-size:24px">✦</b><b style="left:60%;top:81%;animation-delay:-7.05s;font-size:8px">✦</b><b style="left:97%;top:48%;animation-delay:-7.52s;font-size:12px">✦</b><b style="left:35%;top:15%;animation-delay:-7.989999999999999s;font-size:16px">✦</b><b style="left:72%;top:78%;animation-delay:-8.459999999999999s;font-size:20px">✦</b><b style="left:10%;top:45%;animation-delay:-8.93s;font-size:24px">✦</b><b style="left:47%;top:12%;animation-delay:-9.399999999999999s;font-size:8px">✦</b><b style="left:84%;top:75%;animation-delay:-9.87s;font-size:12px">✦</b><b style="left:22%;top:42%;animation-delay:-10.34s;font-size:16px">✦</b><b style="left:59%;top:9%;animation-delay:-10.809999999999999s;font-size:20px">✦</b><b style="left:96%;top:72%;animation-delay:-11.28s;font-size:24px">✦</b><b style="left:34%;top:39%;animation-delay:-11.75s;font-size:8px">✦</b><b style="left:71%;top:6%;animation-delay:-12.219999999999999s;font-size:12px">✦</b></div>
+<div class="taps"><button class="meet" aria-label="和光对话" title="和光说说话"></button><section class="reply" hidden aria-live="polite"><button class="bye" aria-label="结束对话">×</button><strong>光 <small>Hikari</small></strong><div class="words"></div><div class="choices"></div></section>
+<button class="glint g1" data-star="1" aria-label="收集第1枚记忆碎片">✦</button><button class="glint g2" data-star="2" aria-label="收集第2枚记忆碎片">✦</button><button class="glint g3" data-star="3" aria-label="收集第3枚记忆碎片">✦</button>
+<button class="unlock" disabled><time></time><span hidden>　♫ 再玩一局</span></button></div>
+<div class="hello"><em id="greeting">Hey, I'm</em><h1>h4Ng3<svg viewBox="0 0 460 140" preserveAspectRatio="none"><path d="M62 95 C-90 156 130 136 287 91 S517 3 382 27"/><path d="M80 126 Q18 137 17 121"/></svg><i>✦</i></h1>
+<p id="type" data-sign="[&#34;在逆向和谱面之间反复横跳。&#34;,&#34;慢慢来，但不要停。&#34;,&#34;网安大一 / Reverse &amp; CTF&#34;,&#34;听歌吗？听听我的雷霆品味&#34;]">在逆向和谱面之间反复横跳。</p><div class="mixtape"><button data-action="records">唱片室　↗</button></div>
+<div class="shelf"><div class="recent-head"><strong>文章</strong><a href="/blog/">全部 ↗</a></div><a href="/2026/12/20/weekly-2026-w51/"><img class="tiny" src="/media/gold-sm.webp" alt=""><small>12/20</small>周报 · 2026 第 51 周 ↗</a><a href="/2026/12/13/re-basics-13-injection/"><img class="tiny" src="/media/bloom-sm.webp" alt=""><small>12/13</small>DLL 注入与 Frida ↗</a><a href="/2026/12/13/re-basics-12-qt/"><img class="tiny" src="/media/sky-sm.webp" alt=""><small>12/13</small>Qt 程序逆向：元对象与信号槽 ↗</a></div>
+<div class="shortcuts"><a href="/roadmap/">逆向基础</a><a href="/categories/周报/">周报</a><a href="#me">关于我 ↓</a></div>
+<a class="read" href="/blog/">翻翻文章　↗</a><a class="more" href="#me">认识一下 ↓</a></div>
+<a class="scroll" href="#me">scroll<small>↓</small></a>
+<div class="slides"><span>01</span><s></s>04 <button data-action="prev" aria-label="上一幅">‹</button><button data-action="next" aria-label="下一幅">›</button></div></section>
+<section id="me" class="wide reveal"><div><em>About me</em><h2>嗨，我是 h4Ng3。</h2><p>网安大一。最近在学逆向，也对游戏安全感兴趣。</p><a href="/about/">再多一点 ↗</a>　<a target="_blank" rel="noopener" href="https://github.com/h4Ng3">GitHub ↗</a></div>
+<img src="/media/rain.webp" loading="lazy" alt=""><div class="years"><details open><summary>2026.12　博客开张</summary>12 月 11 日，写下了第一篇文章。</details>
+<details><summary>2026　　两场 CTF</summary>校第二届 CTF 个人赛 · 二等奖<br>极客大挑战 · 双人赛（单人参赛）</details>
+<details><summary>2026.09　大学第一学期</summary>开始读网络空间安全专业。</details>
+<a href="/ctf/">比赛记录 ↗</a>
+</div></section>
+<section class="wide reveal diary"><div><em>Off the clock</em><h2>近况</h2><a href="/2026/12/20/weekly-2026-w51/"><small>12.20</small>　周报 · 2026 第 51 周 ↗</a><p>重新装修了博客。上周那枚金币，这次多了个问题：捡完以后再按一次呢？</p><a href="/2026/12/13/weekly-2026-w50/"><small>12.13</small>　周报 · 2026 第 50 周 ↗</a><p>博客上线了。接下来想从游戏里捡一枚金币这件事，试着把逆向和游戏安全串起来。</p></div><img loading="lazy" src="/media/garden.webp" alt=""></section>
+<section id="notes" class="wide reveal"><h2>文章 <a href="/blog/">全部文章 ↗</a></h2><div class="tracks">
+<a class="track" href="/2026/12/20/weekly-2026-w51/"><img alt="" loading="lazy" src="/media/gold-sm.webp">
+<div><small>2026.12.20　4 min　周报</small>
+<h3>周报 · 2026 第 51 周</h3><p>重新装修了博客。上周那枚金币，这次多了个问题：捡完以后再按一次呢？</p></div><i>↗</i></a>
+<a class="track" href="/2026/12/13/re-basics-13-injection/"><img alt="" loading="lazy" src="/media/bloom-sm.webp">
+<div><small>2026.12.13　5 min　逆向</small>
+<h3>逆向基础 13 · DLL 注入与 Frida</h3><p>当调试器被封杀，还有另一条路：把自己的代码送进目标进程，或者用 Frida 直接插桩。</p></div><i>↗</i></a>
+<a class="track" href="/2026/12/13/re-basics-12-qt/"><img alt="" loading="lazy" src="/media/sky-sm.webp">
+<div><small>2026.12.13　3 min　逆向</small>
+<h3>逆向基础 12 · Qt 程序逆向：元对象与信号槽</h3><p>Qt 程序没有导出符号，但它的元对象系统会把类名、方法名、信号槽都留在二进制里。</p></div><i>↗</i></a>
+<a class="track" href="/2026/12/13/re-basics-11-seh/"><img alt="" loading="lazy" src="/media/orbit-sm.webp">
+<div><small>2026.12.13　4 min　逆向</small>
+<h3>逆向基础 11 · 异常机制：SEH 与 C++ 异常</h3><p>异常不一定是&#34;出错&#34;，也可以是程序主动用来跳转的通道；x86 靠链表，x64 靠表。</p></div><i>↗</i></a></div>
+</section>
 
-        try {
-          const data = JSON.parse(itemStr)
 
-          if (data.expiry && Date.now() > data.expiry) {
-            localStorage.removeItem(key)
-            return
-          }
-
-          return data.value
-        } catch {
-          localStorage.removeItem(key)
-        }
-      }
-    }
-
-    const scriptCache = new Map()
-    const cssCache = new Map()
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => {
-        if (scriptCache.has(url)) {
-          return scriptCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const script = document.createElement('script')
-
-          script.src = url
-          script.async = true
-
-          for (const key in attr) {
-            script.setAttribute(key, attr[key])
-          }
-
-          script.onload = resolve
-          script.onerror = reject
-
-          document.head.appendChild(script)
-        })
-
-        scriptCache.set(url, promise)
-
-        return promise
-      },
-      getCSS: (url, id) => {
-        if (cssCache.has(url)) {
-          return cssCache.get(url)
-        }
-
-        const promise = new Promise((resolve, reject) => {
-          const link = document.createElement('link')
-
-          link.rel = 'stylesheet'
-          link.href = url
-
-          if (id) {
-            link.id = id
-          }
-
-          link.onload = resolve
-          link.onerror = reject
-
-          document.head.appendChild(link)
-        })
-
-        cssCache.set(url, promise)
-
-        return promise
-      },
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
-      const activateDarkMode = () => {
-        document.documentElement.dataset.theme = 'dark'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.dataset.theme = 'light'
-        if (metaThemeColor !== null) {
-          metaThemeColor.setAttribute('content', 'ffffff')
-        }
-      }
-
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
-
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
-    buttonText: '加载更多',
-    errorText: '画廊加载失败'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: 'h4Ng3的网安笔记',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="h4Ng3的网安笔记" type="application/atom+xml">
-</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page fixed" id="page-header" style="background-image: url(/img/banner.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">h4Ng3的网安笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">h4Ng3的网安笔记</h1><div id="site-subtitle"><span id="subtitle"></span></div><div id="site_social_icons"><a class="social-icon" href="https://github.com/h4Ng3" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-13-injection/" title="逆向基础 13 · DLL 注入与 Frida">逆向基础 13 · DLL 注入与 Frida</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:59:30.000Z" title="发表于 2026-12-13 23:59:30">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 13 · DLL 注入与 Frida导言反调试能封住调试器，但通常封不住”注入”：注入不是调试，是让目标进程自己加载你的 DLL。Frida 则是另一条路，它把插桩框架塞进进程里，用脚本 hook 函数。 这两条路我都是在调试器被目标程序主动杀掉之后才开始用的。 注入的四步12341. OpenProcess(PROCESS_ALL_ACCESS, ...)     拿到进程句柄2. VirtualAllocEx(..., strlen(dll_path))    在目标进程里申请内存3. WriteProcessMemory(..., dll_path)        把 DLL 路径写进去4. CreateRemoteThread(..., LoadLibraryW, dll_path)  让目标线程加载它  关键点是第 4 步：并不需要自己写 loader，只要让目标进程调用 LoadLibraryW，Windows 的加载器就会把这个 DLL 装进去、执行它的 DllMain。 需要的权限通常是 PROCESS_CREATE_THREAD | PROCESS_V...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-12-qt/" title="逆向基础 12 · Qt 程序逆向：元对象与信号槽">逆向基础 12 · Qt 程序逆向：元对象与信号槽</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:59:00.000Z" title="发表于 2026-12-13 23:59:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 12 · Qt 程序逆向：元对象与信号槽导言Qt 程序有个很特别的地方：界面是数据，逻辑是 C++。按钮点击不是直接 call 一个函数，而是通过”信号 → 槽”的连接，最终落到 QMetaObject 的方法表里。 这意味着：你顺着 call 往下跟，经常会跟丢；但如果先找到那个类，就能直接定位到方法。 元对象是什么每个 QObject 子类都会由 moc（元对象编译器）生成一段静态数据，叫 QMetaObject，里面记录：  类名（className()）； 方法表：每个方法的名字、参数、返回类型、是信号还是槽； 属性表、枚举； 一个跳转函数 qt_static_metacall——所有反射调用最后都落到它里面。  所以逆向 Qt 程序的核心路径是： 1字符串/类名 → QMetaObject → 方法表 → qt_static_metacall 里的 switch/case  qt_static_metacall(this, _c, _id, _a) 的 _id 就是方法编号，switch 里每个 case 对应一个方法调用。找到它，等于拿到了一张”方法编号 →...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-11-seh/" title="逆向基础 11 · 异常机制：SEH 与 C++ 异常">逆向基础 11 · 异常机制：SEH 与 C++ 异常</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:58:00.000Z" title="发表于 2026-12-13 23:58:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 11 · 异常机制：SEH 与 C++ 异常导言正常程序用 call&#x2F;ret 控制流程，异常机制是另一条通道：抛出异常 → 系统沿着注册的处理器链找谁处理 → 找到就跳过去。 这条通道经常被拿来做混淆：真正的校验逻辑藏在异常处理器里，主流程看起来”什么都没干”。 x86 的结构化异常（SEH）每个线程有一个异常处理链，链头存在 fs:[0]（TEB 里）。链上每个节点长这样： 1234typedef struct _EXCEPTION_REGISTRATION_RECORD &#123;    struct _EXCEPTION_REGISTRATION_RECORD *Next;   // 上一个节点    PEXCEPTION_HANDLER Handler;                    // 处理函数&#125; EXCEPTION_REGISTRATION_RECORD;                   // 通常还有第三个字段存 cookie  注册一个处理器就是往链表头插一个节点： 123push handler_addrpush f...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-10-angr/" title="逆向基础 10 · 符号执行：angr 入门">逆向基础 10 · 符号执行：angr 入门</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:55:00.000Z" title="发表于 2026-12-13 23:55:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 10 · 符号执行：angr 入门导言Z3 适合”一条直路”的校验。但如果程序里有分支、有循环、有多个校验点，手写约束就变成了体力活。 符号执行换了个思路：把输入当成”未知符号”，让引擎自己往下走，每遇到分支就分裂出一个状态，最后挑出”走到成功分支”的那些状态，反推出输入。 angr 的三个概念   概念 是什么    Project 加载一个二进制文件   SimState 某一时刻的完整程序状态：寄存器、内存、路径约束   SimulationManager 管理一堆状态，负责”往前走”和”按条件筛选”   最小可用流程12345678910import angrp = angr.Project(&quot;./chall&quot;, auto_load_libs=False)state = p.factory.entry_state()simgr = p.factory.simgr(state)simgr.explore(find=0x401300)      # 走到&quot;成功&quot;的地址if simgr.found:    s = simgr.f...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-9-z3/" title="逆向基础 9 · Z3：把校验逻辑变成方程">逆向基础 9 · Z3：把校验逻辑变成方程</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:50:00.000Z" title="发表于 2026-12-13 23:50:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 9 · Z3：把校验逻辑变成方程导言很多逆向题的校验长这样： 1234sum = 0;for (i = 0; i &lt; 32; i++) sum += input[i] * table[i];sum %= 256;if (sum != 0x5A) wrong();  手动解也能解，但一旦变成几十个变量互相嵌套，人算就不现实了。Z3 是一个 SMT 求解器：你把它写成约束，它替你找解。 适用与不适用   适用 不适用    线性&#x2F;多项式校验 有复杂循环、依赖上一次结果   位运算组合（与或异或移位） 大量浮点、哈希、加密轮函数   每个字节独立判断 路径爆炸（这时用符号执行，见下一篇）   一句话判断：如果能写成”变量 + 运算 + 等于某个常量”，就用 Z3。 建模三步123456789from z3 import BitVec, Solver, satflag = [BitVec(f&quot;b&#123;i&#125;&quot;, 8) for i in range(32)]   # 32 个 8 位变量s = Solver()s.add(flag...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-8-idapython/" title="逆向基础 8 · IDAPython：把重复劳动脚本化">逆向基础 8 · IDAPython：把重复劳动脚本化</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:45:00.000Z" title="发表于 2026-12-13 23:45:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 8 · IDAPython：把重复劳动脚本化导言逆向里最耗时的往往不是”看不懂”，而是”重复”：给几十个函数改名、导出几百行伪代码、把同一段花指令 nop 掉几十次。 IDAPython 的价值就在这儿：它让你在 IDA 里写程序。会一点 Python，就能把这些操作从”手点”变成”跑一遍”。 先说版本差异这是新手最容易踩的坑：网上大量教程是 IDA 6&#x2F;7 时代的，直接抄会报 ImportError。    老写法（IDA 6&#x2F;7） 新写法（IDA 8&#x2F;9）    idc.ScreenEA() ida_kernwin.get_screen_ea()   idc.GetFunctionName(ea) ida_funcs.get_func_name(ea)   idc.NextHead(ea) ida_bytes.next_head(ea)   Segments() ida_segment.get_segments()   规律是：按功能拆成 ida_* 模块。写之前先 import ida_* 看一眼有什么，比抄教程稳。 最常用的几类 A...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-7-debugging/" title="逆向基础 7 · 动态调试">逆向基础 7 · 动态调试</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:40:00.000Z" title="发表于 2026-12-13 23:40:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 7 · 动态调试导言静态分析是”读代码”，动态调试是”看它真的跑了什么”。两者不是替代关系：静态定方向，动态验证。 动态调试真正要解决的问题只有一个：在正确的时间停下来。停早了看不到结果，停晚了状态已经被覆盖。 三种断点   类型 原理 数量限制 特点    软件断点（0xCC） 把指令首字节改成 int3 无 会改字节，能被反调试发现；不能被覆盖执行   硬件断点 调试寄存器 DR0~&#96;DR7&#96; 最多 4 个 不改字节；可下”读&#x2F;写&#x2F;执行”三种   内存断点 把页改成 PAGE_NOACCESS 无 适合抓”谁写了这个地址”，但很慢   选择原则：  只知道地址、想停下来看 → 软件断点； 地址会被程序自己改写（比如壳的解压区）→ 硬件断点，因为软件断点会被覆盖； 想知道”谁改了这个值” → 内存断点。  单步的三层含义 单步进入（step into）：遇到 call 跟进去； 单步跳过（step over）：把 call 当一条指令执行完； 执行到返回（run until return）：从一个函数里跑出来。  看循环用”跳过”，...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-6-junkcode/" title="逆向基础 6 · 花指令">逆向基础 6 · 花指令</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:35:00.000Z" title="发表于 2026-12-13 23:35:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 6 · 花指令导言反汇编器和 CPU 看到的是同一串字节，但反汇编器是在猜：它不知道哪几个字节是一条指令的起点，只能按规则推。花指令就是利用这一点——让反汇编器算错，而 CPU 执行时完全正常。 结果就是：程序能跑，IDA 里的 main 却碎成一堆函数，F5 出来全是错的。 为什么会猜错两种主流策略：  线性扫描：从入口开始，一条接一条往下解。遇到数据就完了； 递归下降：只解”被引用到”的地址，跟着跳转走。这更聪明，但只解被引用的地址也正是它的弱点。  花指令主要攻击第二种：让一个”假的分支”指到真指令中间，或者让真指令藏在一个跳转后面。 五类常见构造下面这些都是我自己编译样本试出来的，字节是实测的：    类型 字节示例 效果    互补跳转 74 03 75 01 E9 jz +3 &#x2F; jnz +1 两个条件互斥，永远跳到同一点，把 E9 包在中间   永真跳转 33 DB 85 DB 75 02 74 01 E9 xor ebx,ebx; test ebx,ebx 之后 jnz 永不成立，垃圾字节被跳过   指令重叠 EB FF C0 48 jmp -...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-5-antidebug/" title="逆向基础 5 · 反调试与反虚拟机">逆向基础 5 · 反调试与反虚拟机</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:30:00.000Z" title="发表于 2026-12-13 23:30:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 5 · 反调试与反虚拟机导言有的程序一挂调试器就崩、就退出、就弹出”检测到调试环境”。这不是玄学，是它在主动检查自己是不是在调试器下运行。 更麻烦的是，这类检查往往不止一处：明面上一个 IsDebuggerPresent，暗地里还有计时、硬件断点、异常、线程检查。漏掉一处，前面跟的全白费。 常见的检查手段   类别 手段 原理    调试标志 IsDebuggerPresent、读 PEB.BeingDebugged 系统在调试时会把标志置 1   查询进程 CheckRemoteDebuggerPresent、NtQueryInformationProcess 直接问内核”这个进程被调试吗”   硬件断点 读调试寄存器 DR0~&#96;DR7&#96; 下硬件断点会留下痕迹   计时 QueryPerformanceCounter、GetTickCount 单步执行比正常运行慢几个数量级   异常 故意触发异常，看调试器是否接管 调试器会先收到异常   线程 检查线程数、NtSetInformationThread 隐藏线程 反调试常见的”自保护”   内存 检查代...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/12/13/re-basics-4-packing/" title="逆向基础 4 · 加壳与脱壳">逆向基础 4 · 加壳与脱壳</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-13T15:25:00.000Z" title="发表于 2026-12-13 23:25:00">2026-12-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E9%80%86%E5%90%91/">逆向</a></span></div><div class="content">逆向基础 4 · 加壳与脱壳导言加壳的本质只有一句话：程序真正的代码在磁盘上是加密&#x2F;压缩状态，运行时才由一小段”解压器”还原到内存里执行。 所以脱壳要做的不是”解密文件”，而是等它自己把内存改好，再把内存抄下来。这句话听起来简单，实际操作里全是时机问题。 壳在干什么一个典型的压缩壳（比如 UPX）运行时做三件事：  在内存里申请一块可写内存（就是磁盘上 RawSize = 0 的那个节）； 把压缩数据解压进去； 跳到解压后的原始入口（OEP）开始执行。  壳的入口代码会先保存寄存器（pushad &#x2F; pushf），这既是它需要的现场，也成了我们识别它的标志。 怎么认出来：七个指标   # 指标 正常程序 加壳后    1 节名 .text .rdata .data UPX0 UPX1 .vmp0 等   2 RawSize 与 VirtualSize 接近 有的节 RawSize = 0   3 节熵 代码 5~6.5 压缩节 &gt; 7.2   4 入口位置 通常在 .text 开头附近 在最后一个节，且该节可写   5 入口字节 编译器序言 push e...</div></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span><a class="page-number" href="/page/2/#content-inner">2</a><a class="extend next" rel="next" href="/page/2/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">h4Ng3</div><div class="author-info-description">记录逆向、CTF 与二进制安全的学习过程。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/h4Ng3"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/h4Ng3" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">逆向 / CTF。慢慢来，但不要停。</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-13-injection/" title="逆向基础 13 · DLL 注入与 Frida">逆向基础 13 · DLL 注入与 Frida</a><time datetime="2026-12-13T15:59:30.000Z" title="发表于 2026-12-13 23:59:30">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-12-qt/" title="逆向基础 12 · Qt 程序逆向：元对象与信号槽">逆向基础 12 · Qt 程序逆向：元对象与信号槽</a><time datetime="2026-12-13T15:59:00.000Z" title="发表于 2026-12-13 23:59:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-11-seh/" title="逆向基础 11 · 异常机制：SEH 与 C++ 异常">逆向基础 11 · 异常机制：SEH 与 C++ 异常</a><time datetime="2026-12-13T15:58:00.000Z" title="发表于 2026-12-13 23:58:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-10-angr/" title="逆向基础 10 · 符号执行：angr 入门">逆向基础 10 · 符号执行：angr 入门</a><time datetime="2026-12-13T15:55:00.000Z" title="发表于 2026-12-13 23:55:00">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/13/re-basics-9-z3/" title="逆向基础 9 · Z3：把校验逻辑变成方程">逆向基础 9 · Z3：把校验逻辑变成方程</a><time datetime="2026-12-13T15:50:00.000Z" title="发表于 2026-12-13 23:50:00">2026-12-13</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
-          <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%91%A8%E6%8A%A5/"><span class="card-category-list-name">周报</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E9%80%86%E5%90%91/"><span class="card-category-list-name">逆向</span><span class="card-category-list-count">13</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E9%9A%8F%E7%AC%94/"><span class="card-category-list-name">随笔</span><span class="card-category-list-count">1</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E5%91%A8%E6%8A%A5/" style="font-size: 1.1em; color: #999">周报</a> <a href="/tags/%E9%80%86%E5%90%91/" style="font-size: 1.5em; color: #99a9bf">逆向</a> <a href="/tags/%E9%9A%8F%E7%AC%94/" style="font-size: 1.1em; color: #999">随笔</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2026/12/">
-            <span class="card-archive-list-date">
-              十二月 2026
-            </span>
-            <span class="card-archive-list-count">15</span>
-          </a>
-        </li>
-      
-    </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">15</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-13T15:20:55.013Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By h4Ng3</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.3"></script><script src="/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>window.typedJSFn = {
-  _seq: 0,
-  init: str => {
-    window.typed = new Typed('#subtitle', Object.assign({
-      strings: str,
-      startDelay: 300,
-      typeSpeed: 150,
-      loop: true,
-      backSpeed: 50,
-    }, null))
-  },
-  run: subtitleType => {
-    const seq = ++window.typedJSFn._seq
-    const invoke = () => {
-      if (seq === window.typedJSFn._seq) subtitleType()
-    }
-
-    if (true) {
-      if (typeof Typed === 'function') invoke()
-      else btf.getScript('https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.min.js').then(invoke)
-    } else {
-      invoke()
-    }
-  },
-  fetchSubtitle: (fetcher, parser) => {
-    const seq = window.typedJSFn._seq
-    Promise.resolve()
-      .then(fetcher)
-      .then(parser)
-      .then(({ content, extra = [] }) => {
-        if (seq !== window.typedJSFn._seq) return
-        typedJSFn.processSubtitle(content, extra)
-      })
-      .catch(err => {
-        if (seq !== window.typedJSFn._seq) return
-        console.error('Failed to get the subtitle API:', err)
-        typedJSFn.processSubtitle(["学习逆向，记录没做出来的部分","逆向 / CTF / 二进制安全"])
-      })
-  },
-  processSubtitle: (content, extraContents = []) => {
-    if (true) {
-      const sub = ["学习逆向，记录没做出来的部分","逆向 / CTF / 二进制安全"].slice()
-
-      if (extraContents.length > 0) {
-        sub.unshift(...extraContents)
-      }
-
-      if (typeof content === 'string') {
-        sub.unshift(content)
-      } else if (Array.isArray(content)) {
-        sub.unshift(...content)
-      }
-
-      sub.length > 0 && typedJSFn.init(sub)
-    } else {
-      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
-        (Array.isArray(content) && content.length > 0 ? content[0] : '')
-    }
-  }
-}
-btf.addGlobalFn('pjaxSendOnce', () => {
-  window.typedJSFn._seq++
-  typed && typed.destroy()
-  window.typed = null
-}, 'typedDestroy')
-</script><script>function subtitleType () {
-  typedJSFn.processSubtitle(["学习逆向，记录没做出来的部分","逆向 / CTF / 二进制安全"])
-}
-typedJSFn.run(subtitleType)</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+</main>
+<footer><a href="/">☾　h4Ng3</a><a target="_blank" rel="noopener" href="https://github.com/h4Ng3">GitHub ↗</a><a href="/atom.xml">RSS</a><a href="/archives/">归档</a><a href="/friends/">友链</a><a href="/resume/">简历</a><button data-action="top">回到顶部 ↑</button></footer>
+<aside id="records" hidden aria-label="唱片室">
+  <button id="restore-record" hidden aria-label="展开唱片室">♫</button>
+  <section id="record-sheet">
+    <div class="rec-head"><strong>唱片室</strong>
+      <button id="find-record" aria-label="搜索曲目" title="搜索曲目" aria-controls="record-search" aria-expanded="false"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button id="fold-record" aria-label="收起唱片室">－</button>
+      <button id="stop-record" aria-label="停止并关闭唱片室">×</button>
+    </div>
+    <button id="clear-origin" hidden aria-label="取消本家筛选"></button>
+    <div id="record-search" hidden>
+      <input type="search" id="record-query" aria-label="搜歌名、歌手或本家" placeholder="搜歌名、歌手或本家…" autocomplete="off" maxlength="80">
+      <div id="record-matches"></div>
+    </div>
+    <div id="liner">
+      <div class="rec-picker">
+        <div class="rec-title" aria-hidden="true"></div>
+        <select aria-label="选择歌曲">
+        <option data-origin="In Falsus" data-song="▓ (tokonagi)" data-artist="∞" value="3466364384">▓ (tokonagi) · ∞</option>
+        <option data-origin="Arcaea" data-song="Parallax" data-artist="xi / ak+q" value="3456686847">Parallax · xi / ak+q</option>
+        <option data-origin="maimai" data-song="Ref:rain (for 7th Heaven)" data-artist="カモメサノエレクトリックオーケストラ / Limonène / kamome sano / 月島春果" value="2752280109">Ref:rain (for 7th Heaven) · カモメサノエレクトリックオーケストラ / Limonène / kamome sano / 月島春果</option>
+        <option data-origin="maimai" data-song="Believe the Rainbow" data-artist="平田祥一郎 / 新谷早苗" value="1915307839">Believe the Rainbow · 平田祥一郎 / 新谷早苗</option>
+        <option data-origin="maimai" data-song="AFTER PANDORA" data-artist="削除" value="1962425055">AFTER PANDORA · 削除</option>
+        <option data-origin="maimai" data-song="ヨミビトシラズ" data-artist="kamome sano / 月島春果" value="2110359752">ヨミビトシラズ · kamome sano / 月島春果</option>
+        <option data-origin="Phigros" data-song="ハテ" data-artist="rN / Frums" value="3444452494">ハテ · rN / Frums</option>
+        <option data-origin="Phigros" data-song="Message" data-artist="くるぶっこちゃん" value="3444183581">Message · くるぶっこちゃん</option>
+        <option data-origin="Phigros" data-song="Desultory Signals" data-artist="technoplanet" value="3443796005">Desultory Signals · technoplanet</option>
+        <option data-origin="Angel’s Artwork" data-song="True Home, True World" data-artist="816ThreeNumbers" value="1923021802">True Home, True World · 816ThreeNumbers</option>
+        <option data-origin="Phigros" data-song="Exoplanetary Mirage" data-artist="かめりあ" value="3441408155">Exoplanetary Mirage · かめりあ</option>
+        <option data-origin="Phigros" data-song="Entrance to the Chaos" data-artist="打打だいず / siromaru" value="3441240012">Entrance to the Chaos · 打打だいず / siromaru</option>
+        <option data-origin="BMS · BOFU2017" data-song="About The Universe (2019 Remaster)" data-artist="SOTUI / MIssionary" value="1363297693">About The Universe (2019 Remaster) · SOTUI / MIssionary</option>
+        <option data-origin="打打だいず × Tanchiky × からめる" data-song="QUATTUORUX (feat. からめる)" data-artist="Tanchiky / 打打だいず / からめる" value="2141341020">QUATTUORUX (feat. からめる) · Tanchiky / 打打だいず / からめる</option>
+        <option data-origin="maimai" data-song="Latent Kingdom (Extended)" data-artist="Laur / 大国奏音" value="2641534859">Latent Kingdom (Extended) · Laur / 大国奏音</option>
+        <option data-origin="打打だいず × Tanchiky × uma × モリモリあつし" data-song="MYTH Re：LEASE (feat. uma &amp; モリモリあつし)" data-artist="打打だいず / Tanchiky / uma / モリモリあつし" value="2689874282">MYTH Re：LEASE (feat. uma &amp; モリモリあつし) · 打打だいず / Tanchiky / uma / モリモリあつし</option>
+        <option data-origin="Arcaea" data-song="Ember" data-artist="無力P / siqlo / Tia" value="3433451974">Ember · 無力P / siqlo / Tia</option>
+        <option data-origin="Arcaea" data-song="Cataclysm Cry" data-artist="濵田有共" value="3440479661">Cataclysm Cry · 濵田有共</option>
+        <option data-origin="Arcaea" data-song="Balor" data-artist="Redsign" value="3436001633">Balor · Redsign</option>
+        <option data-origin="Arcaea" data-song="DREAD AREA" data-artist="打打だいず / Ashrount" value="3434687521">DREAD AREA · 打打だいず / Ashrount</option>
+        <option data-origin="Arcaea" data-song="Riven Pilgrimage" data-artist="rejection / Supire / Eili" value="3426079306">Riven Pilgrimage · rejection / Supire / Eili</option>
+        <option data-origin="Arcaea" data-song="DEINOS PHAINEIN" data-artist="Blacklolita / Juggernaut." value="3431729717">DEINOS PHAINEIN · Blacklolita / Juggernaut.</option>
+        <option data-origin="Arcaea" data-song="Arcana Eden" data-artist="Laur / Team Grimoire / 削除" value="1962493473">Arcana Eden · Laur / Team Grimoire / 削除</option>
+        <option data-origin="Arcaea" data-song="Arcahv" data-artist="Feryquitous" value="1460660311">Arcahv · Feryquitous</option>
+        <option data-origin="Beat Saber World Cup 2023" data-song="Everlasting Eternity" data-artist="Ludicin" value="2085424800">Everlasting Eternity · Ludicin</option>
+        <option data-origin="Orzmic" data-song="Sphalerite" data-artist="CS4W / RYOQUCHA" value="2722325977">Sphalerite · CS4W / RYOQUCHA</option>
+        <option data-origin="绝区零" data-song="ReDreaming Angel 复梦天使" data-artist="三Z-STUDIO / HOYO-MiX" value="3343287820">ReDreaming Angel 复梦天使 · 三Z-STUDIO / HOYO-MiX</option>
+        <option data-origin="Lanota" data-song="Vengeance of the &#34;V&#34;" data-artist="Laur" value="3416382304">Vengeance of the &#34;V&#34; · Laur</option>
+        <option data-origin="Phigros" data-song="Der Schneid" data-artist="Ωμεγα" value="3416330354">Der Schneid · Ωμεγα</option>
+        <option data-origin="maimai" data-song="Excalibur ～Revived resolution～" data-artist="Project Grimoire" value="1915306851">Excalibur ～Revived resolution～ · Project Grimoire</option>
+        <option data-origin="maimai" data-song="氷滅の135小節" data-artist="大国奏音" value="2673706655">氷滅の135小節 · 大国奏音</option>
+        <option data-origin="maimai" data-song="Cryptarithm" data-artist="削除" value="3362599890">Cryptarithm · 削除</option>
+        <option data-origin="maimai" data-song="Latent Kingdom" data-artist="Laur / 大国奏音" value="3362599845">Latent Kingdom · Laur / 大国奏音</option>
+        <option data-origin="maimai" data-song="Fraq" data-artist="owl*tree / べんざ" value="3362600881">Fraq · owl*tree / べんざ</option>
+        <option data-origin="maimai" data-song="Regulus" data-artist="お月さま交響曲" value="1962399296">Regulus · お月さま交響曲</option>
+        <option data-origin="れるりり" data-song="脳漿炸裂ガール" data-artist="初音ミク / GUMI / れるりり" value="29124079">脳漿炸裂ガール · 初音ミク / GUMI / れるりり</option>
+        <option data-origin="maimai" data-song="系ぎて" data-artist="Rintaro Soma" value="2134851870">系ぎて · Rintaro Soma</option>
+        <option data-origin="maimai" data-song="Aegisfortia" data-artist="お月さま交響曲" value="3418573361">Aegisfortia · お月さま交響曲</option>
+        <option data-origin="Arcaea" data-song="Undying Macula" data-artist="Ashrount" value="2753236818">Undying Macula · Ashrount</option>
+        <option data-origin="Arcaea" data-song="Lament Rain" data-artist="打打だいず / Ashrount" value="2648894511">Lament Rain · 打打だいず / Ashrount</option>
+        <option data-origin="Arcaea" data-song="Ember" data-artist="Powerless" value="3428331108">Ember · Powerless</option>
+        <option data-origin="Orzmic" data-song="Le Porteur d&#39;Ombre" data-artist="黒皇帝 / AKA" value="2061373391">Le Porteur d&#39;Ombre · 黒皇帝 / AKA</option>
+        <option data-origin="Arcaea" data-song="Designant." data-artist="名乗る名が無い" value="2654771655">Designant. · 名乗る名が無い</option>
+        <option data-origin="CHUNITHM" data-song="Aether Crest: Celestial" data-artist="水野健治 / void (Mournfinale)" value="2679719927">Aether Crest: Celestial · 水野健治 / void (Mournfinale)</option>
+        <option data-origin="BMS · G2R2018" data-song="Destr0yer" data-artist="削除 / Nikki Simmons" value="1403449766">Destr0yer · 削除 / Nikki Simmons</option>
+        <option data-origin="孤独摇滚！" data-song="転がる岩、君に朝が降る" data-artist="結束バンド" value="2003496765">転がる岩、君に朝が降る · 結束バンド</option>
+        <option data-origin="Arcaea" data-song="Testify" data-artist="void (Mournfinale) / 星熊南巫" value="1965912564">Testify · void (Mournfinale) / 星熊南巫</option>
+        <option data-origin="孤独摇滚！" data-song="カラカラ" data-artist="結束バンド" value="1988861403">カラカラ · 結束バンド</option>
+        <option data-origin="osu!mania 7K 世界杯 2025" data-song="Lost Requiem" data-artist="Ludicin" value="2687831947">Lost Requiem · Ludicin</option>
+        <option data-origin="超时空辉夜姬！" data-song="私は、わたしの事が好き。" data-artist="HoneyWorks / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340113698">私は、わたしの事が好き。 · HoneyWorks / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="灰の羽搏" data-song="Gray Heaven" data-artist="かめりあ" value="2021425929">Gray Heaven · かめりあ</option>
+        <option data-origin="超时空辉夜姬！" data-song="瞬間、シンフォニー。" data-artist="40mP / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340113701">瞬間、シンフォニー。 · 40mP / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="主播女孩重度依赖" data-song="INTERNET YAMERO" data-artist="NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81" value="2029212574">INTERNET YAMERO · NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81</option>
+        <option data-origin="オンゲキ" data-song="MarbleBlue." data-artist="MisoilePunch♪" value="2120441947">MarbleBlue. · MisoilePunch♪</option>
+        <option data-origin="孤独摇滚！" data-song="星座になれたら" data-artist="結束バンド" value="2003496380">星座になれたら · 結束バンド</option>
+        <option data-origin="SOUND VOLTEX" data-song="SuddeИDeath" data-artist="xi / モリモリあつし" value="2144286138">SuddeИDeath · xi / モリモリあつし</option>
+        <option data-origin="超时空辉夜姬！" data-song="ray (超かぐや姫！ Version)" data-artist="かぐや(cv.夏吉ゆうこ) / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340114786">ray (超かぐや姫！ Version) · かぐや(cv.夏吉ゆうこ) / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="Ex-Otogibanashi (Anime ver.)" data-artist="ryo (supercell) / 夏吉ゆうこ / 早見沙織" value="3340107500">Ex-Otogibanashi (Anime ver.) · ryo (supercell) / 夏吉ゆうこ / 早見沙織</option>
+        <option data-origin="超时空辉夜姬！" data-song="Remember" data-artist="yuigot / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340112781">Remember · yuigot / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="ワールドイズマイン (Anime ver.) [CPK! Remix]" data-artist="ryo (supercell) / 夏吉ゆうこ / 早見沙織" value="3340107499">ワールドイズマイン (Anime ver.) [CPK! Remix] · ryo (supercell) / 夏吉ゆうこ / 早見沙織</option>
+        <option data-origin="主播女孩重度依赖" data-song="INTERNET OVERDOSE" data-artist="NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81" value="1840401436">INTERNET OVERDOSE · NEEDY GIRL OVERDOSE / KOTOKO / Aiobahn +81</option>
+        <option data-origin="超时空辉夜姬！" data-song="星降る海" data-artist="Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！" value="3340112782">星降る海 · Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！</option>
+        <option data-origin="Lanota" data-song="Immaculate" data-artist="ぺのれり" value="2695992492">Immaculate · ぺのれり</option>
+        <option data-origin="サツキ" data-song="メズマライザー (feat. 初音ミク&amp;重音テト)" data-artist="サツキ / 初音ミク / 重音テト" value="2153390036">メズマライザー (feat. 初音ミク&amp;重音テト) · サツキ / 初音ミク / 重音テト</option>
+        <option data-origin="CHUNITHM" data-song="テリトリーバトル" data-artist="ツユ" value="1860937248">テリトリーバトル · ツユ</option>
+        <option data-origin="maimai" data-song="Xaleid◆scopiX" data-artist="xi" value="2729619517">Xaleid◆scopiX · xi</option>
+        <option data-origin="超时空辉夜姬！" data-song="Reply" data-artist="livetune / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340114785">Reply · livetune / かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="WACCA" data-song="Knight Rider" data-artist="USAO" value="1460682349">Knight Rider · USAO</option>
+        <option data-origin="EndCat-终猫" data-song="星相运轨-The End of Time-" data-artist="EndCat-终猫" value="1956794669">星相运轨-The End of Time- · EndCat-终猫</option>
+        <option data-origin="孤独摇滚！" data-song="フラッシュバッカー" data-artist="結束バンド" value="2003496927">フラッシュバッカー · 結束バンド</option>
+        <option data-origin="Arcaea" data-song="多次元宇宙融合論" data-artist="TAKIO / つぐ" value="2730252024">多次元宇宙融合論 · TAKIO / つぐ</option>
+        <option data-origin="超时空辉夜姬！" data-song="ハッピーシンセサイザ (Cover)" data-artist="かぐや(cv.夏吉ゆうこ) / 超かぐや姫！" value="3340112784">ハッピーシンセサイザ (Cover) · かぐや(cv.夏吉ゆうこ) / 超かぐや姫！</option>
+        <option data-origin="超时空辉夜姬！" data-song="メルト (かぐや ver.) [CPK! Remix]" data-artist="ryo (supercell) / 夏吉ゆうこ" value="3340107497">メルト (かぐや ver.) [CPK! Remix] · ryo (supercell) / 夏吉ゆうこ</option>
+        <option data-origin="EZ2DJ" data-song="神威" data-artist="TJ.hangneil" value="1966731380">神威 · TJ.hangneil</option>
+        <option data-origin="maimai" data-song="World&#39;s end BLACKBOX" data-artist="打打だいず" value="2725300561">World&#39;s end BLACKBOX · 打打だいず</option>
+        <option data-origin="maimai" data-song="7 Wonders" data-artist="削除" value="3359696451">7 Wonders · 削除</option>
+        <option data-origin="maimai" data-song="躯樹の墓守" data-artist="庭師 / Aoi" value="2110359751">躯樹の墓守 · 庭師 / Aoi</option>
+        <option data-origin="Rotaeno" data-song="翠杜" data-artist="庭師 / Aoi" value="2600757405">翠杜 · 庭師 / Aoi</option>
+        <option data-origin="maimai" data-song="宙天" data-artist="t+pazolite / かねこちはる" value="2676308767">宙天 · t+pazolite / かねこちはる</option>
+        <option data-origin="Arcaea" data-song="PRAGMATISM -RESURRECTION-" data-artist="Laur" value="1907125216">PRAGMATISM -RESURRECTION- · Laur</option>
+        <option data-origin="maimai" data-song="Oshama Scramble!" data-artist="t+pazolite" value="1962446272">Oshama Scramble! · t+pazolite</option>
+        <option data-origin="CHUNITHM" data-song="エンドマークに希望と涙を添えて" data-artist="cosMo@暴走P" value="1824863814">エンドマークに希望と涙を添えて · cosMo@暴走P</option>
+        <option data-origin="オンゲキ" data-song="LAMIA" data-artist="BlackY" value="1905671476">LAMIA · BlackY</option>
+      <option data-song="月轮" data-origin="本地曲目" value="local-0">月轮</option><option data-song="雨停之前" data-origin="本地曲目" value="local-1">雨停之前</option><option data-song="玻璃花" data-origin="本地曲目" value="local-2">玻璃花</option></select>
+      </div>
+      <div class="rec-credit"><span id="record-artist"></span><button id="record-origin" aria-controls="record-search"></button></div>
+      <div class="rec-transport">
+        <button id="previous-record">‹ 上一首</button>
+        <button id="shuffle-record">随机一首 ⤨</button>
+        <button id="next-record">下一首 ›</button>
+      </div>
+    </div>
+    <div id="local-slot" hidden></div><div id="cloud-frame"></div>
+    <div class="rec-foot"><a  target="_blank" rel="noopener noreferrer">原曲 ↗</a><button id="reload-record">重新加载</button></div>
+  </section>
+</aside>
+<aside id="audioBar" data-list="[[&#34;月轮&#34;,&#34;clock&#34;,&#34;nocturne&#34;],[&#34;雨停之前&#34;,&#34;rain&#34;,&#34;shower&#34;],[&#34;玻璃花&#34;,&#34;bloom&#34;,&#34;petal&#34;]]">
+<button data-action="records" aria-label="打开唱片室"><img id="disc" alt="" src="/media/clock-sm.webp"><span id="song">唱片室</span></button></aside>
+<dialog id="panel"><button data-action="close" aria-label="关闭">×</button>
+<section id="menu" hidden><div class="versions"><a href="/?v=1">01 月轮</a><a href="/?v=2">02 花信</a><a href="/?v=3">03 倒影</a><a href="/?v=4">04 试听</a></div><a href="/">首页</a><a href="/blog/">全部文章</a><a href="/roadmap/">逆向基础</a><a href="/ctf/">CTF</a><a href="/game-security/">游戏安全</a><a href="/life/">日常</a><a href="/friends/">朋友</a><a href="/about/">关于我</a><a href="/resume/">简历</a><a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/archives/">归档</a></section>
+<section id="search" hidden><input aria-label="搜索文章" placeholder="搜文章、标签或正文…" id="query" maxlength="100" autocomplete="off"><div class="search-guide">空格组合关键词　↑ ↓ 选择　回车阅读</div><div id="results"></div></section>
+<section id="term" hidden data-count="16" data-gifts="[&#34;&#34;,&#34;&#34;,&#34;&#34;]"><div class="termTop"><i></i> h4Ng3　/　local <small>TTY 03</small></div><div class="airfield" aria-hidden="true">
+<svg viewBox="0 0 640 120" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#11172f"/><stop offset=".53" stop-color="#353965"/>
+      <stop offset=".83" stop-color="#a86c86"/><stop offset="1" stop-color="#ffa885"/>
+    </linearGradient>
+    <pattern id="windows" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="2" fill="#ecb694"/></pattern>
+    <pattern id="lamps" width="22" height="3" patternUnits="userSpaceOnUse"><circle cx="2" cy="1" r="1" fill="#b0eaed"/></pattern>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H640V120H0Z"/>
+  <circle cx="239" cy="62" r="0.57" fill="#fff" opacity="0.43"/><circle cx="478" cy="51" r="0.79" fill="#fff" opacity="0.56"/><circle cx="78" cy="46" r="0.35" fill="#fff" opacity="0.69"/><circle cx="317" cy="47" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="556" cy="54" r="0.79" fill="#fff" opacity="0.3"/><circle cx="156" cy="67" r="0.35" fill="#fff" opacity="0.43"/><circle cx="395" cy="7" r="0.57" fill="#fff" opacity="0.56"/><circle cx="634" cy="32" r="0.79" fill="#fff" opacity="0.69"/><circle cx="234" cy="63" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="473" cy="21" r="0.57" fill="#fff" opacity="0.3"/><circle cx="73" cy="64" r="0.79" fill="#fff" opacity="0.43"/><circle cx="312" cy="34" r="0.35" fill="#fff" opacity="0.56"/><circle cx="551" cy="10" r="0.57" fill="#fff" opacity="0.69"/><circle cx="151" cy="71" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="390" cy="59" r="0.35" fill="#fff" opacity="0.3"/><circle cx="629" cy="53" r="0.57" fill="#fff" opacity="0.43"/><circle cx="229" cy="53" r="0.79" fill="#fff" opacity="0.56"/><circle cx="468" cy="59" r="0.35" fill="#fff" opacity="0.69"/><circle cx="68" cy="71" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="307" cy="10" r="0.79" fill="#fff" opacity="0.3"/><circle cx="546" cy="34" r="0.35" fill="#fff" opacity="0.43"/><circle cx="146" cy="64" r="0.57" fill="#fff" opacity="0.56"/><circle cx="385" cy="21" r="0.79" fill="#fff" opacity="0.69"/><circle cx="624" cy="63" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="224" cy="32" r="0.57" fill="#fff" opacity="0.3"/><circle cx="463" cy="7" r="0.79" fill="#fff" opacity="0.43"/><circle cx="63" cy="67" r="0.35" fill="#fff" opacity="0.56"/><circle cx="302" cy="54" r="0.57" fill="#fff" opacity="0.69"/><circle cx="541" cy="47" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="141" cy="46" r="0.35" fill="#fff" opacity="0.3"/><circle cx="380" cy="51" r="0.57" fill="#fff" opacity="0.43"/><circle cx="619" cy="62" r="0.79" fill="#fff" opacity="0.56"/><circle cx="219" cy="0" r="0.35" fill="#fff" opacity="0.69"/><circle cx="458" cy="23" r="0.57" fill="#fff" opacity="0.8200000000000001"/><circle cx="58" cy="52" r="0.79" fill="#fff" opacity="0.3"/><circle cx="297" cy="8" r="0.35" fill="#fff" opacity="0.43"/><circle cx="536" cy="49" r="0.57" fill="#fff" opacity="0.56"/><circle cx="136" cy="17" r="0.79" fill="#fff" opacity="0.69"/><circle cx="375" cy="70" r="0.35" fill="#fff" opacity="0.8200000000000001"/><circle cx="614" cy="50" r="0.57" fill="#fff" opacity="0.3"/><circle cx="214" cy="36" r="0.79" fill="#fff" opacity="0.43"/><circle cx="453" cy="28" r="0.35" fill="#fff" opacity="0.56"/><circle cx="53" cy="26" r="0.57" fill="#fff" opacity="0.69"/><circle cx="292" cy="30" r="0.79" fill="#fff" opacity="0.8200000000000001"/><circle cx="531" cy="40" r="0.35" fill="#fff" opacity="0.3"/><circle cx="131" cy="56" r="0.57" fill="#fff" opacity="0.43"/>
+  <circle cx="448" cy="45" r="17" fill="#ffeaca"/><circle cx="448" cy="45" r="23" fill="#fbd7ae" opacity=".08"/>
+  <path fill="#777199" opacity=".7" d="M230 70l63-5 7-3 26 1 8 2 51 2-92 1zM404 49l41-3 35 2 42 4-69-2z"/>
+  <path fill="#494765" d="M0 85l83 12 53-17 24 3 43-6 29 4 51 13 49-7 16-5 28 7 72-15 67 16 68-16 57 10v36H0z"/>
+  <g fill="#252741"><rect x="0" y="87" width="17" height="18"/><rect x="16" y="94" width="17" height="18"/><rect x="32" y="101" width="17" height="18"/><rect x="48" y="93" width="17" height="18"/><rect x="64" y="100" width="17" height="18"/><rect x="80" y="92" width="17" height="18"/><rect x="96" y="99" width="17" height="18"/><rect x="112" y="91" width="17" height="18"/><rect x="128" y="98" width="17" height="18"/><rect x="144" y="90" width="17" height="18"/><rect x="160" y="97" width="17" height="18"/><rect x="176" y="89" width="17" height="18"/><rect x="192" y="96" width="17" height="18"/><rect x="208" y="88" width="17" height="18"/><rect x="224" y="95" width="17" height="18"/><rect x="240" y="87" width="17" height="18"/><rect x="256" y="94" width="17" height="18"/><rect x="272" y="101" width="17" height="18"/><rect x="288" y="93" width="17" height="18"/><rect x="304" y="100" width="17" height="18"/><rect x="320" y="92" width="17" height="18"/><rect x="336" y="99" width="17" height="18"/><rect x="352" y="91" width="17" height="18"/><rect x="368" y="98" width="17" height="18"/><rect x="384" y="90" width="17" height="18"/><rect x="400" y="97" width="17" height="18"/><rect x="416" y="89" width="17" height="18"/><rect x="432" y="96" width="17" height="18"/><rect x="448" y="88" width="17" height="18"/><rect x="464" y="95" width="17" height="18"/><rect x="480" y="87" width="17" height="18"/><rect x="496" y="94" width="17" height="18"/><rect x="512" y="101" width="17" height="18"/><rect x="528" y="93" width="17" height="18"/><rect x="544" y="100" width="17" height="18"/><rect x="560" y="92" width="17" height="18"/><rect x="576" y="99" width="17" height="18"/><rect x="592" y="91" width="17" height="18"/><rect x="608" y="98" width="17" height="18"/><rect x="624" y="90" width="17" height="18"/></g>
+  <g fill="#12182f">
+    <path d="M0 99h640v21H0zM330 101V89h32v-5h18v6h43v10zM480 99V89h70v12z"/>
+    <path d="M527 100V63l-6-5-4-11h4v-4h10V20h2v23h11v4h4l-4 11-6 5v37z"/>
+    <path d="M521 50h23l-2 6h-19zM333 92h88v4h-88zM490 92h29v3h-29z" fill="url(#windows)"/>
+    <circle class="beacon" cx="532" cy="20" r="1.7" fill="#ff8369"/>
+    <path d="M0 104h640v3H0z" fill="url(#lamps)"/>
+    <path d="M0 112h640v2H0z" fill="url(#lamps)" opacity=".4"/>
+    <g class="arrival"><path fill="#ffd8ac" d="M0 0l17-1 8-8 2 1-4 7 12 1 5-3h2l-3 5-33 1z"/></g>
+  </g>
+</svg>
+<div><b>03</b><span>候机厅<br><time></time>　LOCAL</span></div></div><div id="log" role="log" aria-label="终端记录" tabindex="0"></div><form><label>h4Ng3@blog:~$ <input id="cmd" aria-label="终端指令" spellcheck="false" autocapitalize="none" enterkeyhint="send" maxlength="120" aria-label="终端命令" autocomplete="off" spellcheck="false"></label><button aria-label="执行指令">↵</button></form>
+<div id="tty-actions"></div>
+<div id="tty-pad" hidden><label for="scratch">便笺 · 仅在本机保存</label><button type="button">收起 ↑</button><textarea id="scratch" rows="3" maxlength="2000" placeholder="随手记点线索…" spellcheck="false"></textarea></div></section>
+<section id="zoom" hidden><img alt=""></section></dialog><dialog id="beats"><button class="dismiss" aria-label="关闭挑战">×</button><em>Moonbeat</em><h2>接住八拍</h2><p>听四拍预备。光圈缩到金环时，点圆心或按空格。</p><button id="drum">开始</button><div id="keys" hidden><button aria-label="音符 1">1</button><button aria-label="音符 2">2</button><button aria-label="音符 3">3</button></div><p id="grade" aria-live="polite">0 / 8</p><div id="modes"></div></dialog></body></html>

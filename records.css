@@ -1,0 +1,293 @@
+#records {
+  position: fixed;
+  z-index: 30;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: clamp(12px, 3vw, 46px);
+  color: #fff9fc;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+  --accent: #ffc9e4;
+}
+#records [hidden],
+body.record-open #audioBar {
+  display: none !important;
+}
+#record-sheet {
+  width: min(394px, 93vw);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 18px;
+  background: linear-gradient(136deg, #332942fa, #19182bfa 72%);
+  border: 1px solid #ffd7ed38;
+  border-radius: 22px 22px 22px 5px;
+  box-shadow: 0 16px 58px #14102355;
+  backdrop-filter: blur(18px);
+}
+#records button,
+#records a {
+  font: inherit;
+  color: inherit;
+  padding: 4px;
+  cursor: pointer;
+}
+#records button:hover,
+#records a:hover {
+  color: var(--accent);
+}
+.rec-head,
+.rec-foot,
+.rec-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rec-head strong {
+  margin-right: auto;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+#records .rec-head button {
+  font-size: 23px;
+  line-height: 1.1;
+  min-width: 30px;
+}
+.rec-foot {
+  font-size: 13px;
+  color: #cbc4df;
+}
+
+.rec-foot button {
+  margin-left: auto;
+}
+.rec-picker {
+  position: relative;
+  background: #ffffff0b;
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+}
+.rec-picker:focus-within {
+  outline: 2px solid var(--accent);
+}
+.rec-title {
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 600;
+  padding: 9px 32px 9px 11px;
+  overflow-wrap: anywhere;
+}
+.rec-title::after {
+  content: '⌄';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-60%);
+  color: #d1c7df;
+}
+#liner select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+  opacity: 0;
+  cursor: pointer;
+  color: white;
+}
+.rec-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 3px 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+#record-artist {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #d4cbdf;
+}
+#records [data-origin] {
+  --origin: #ffdbaf;
+}
+#records [data-origin='Arcaea'] {
+  --origin: #d8bdff;
+}
+#records [data-origin='maimai'] {
+  --origin: #94ead1;
+}
+#records [data-origin='CHUNITHM'] {
+  --origin: #ffd175;
+}
+#records [data-origin='オンゲキ'] {
+  --origin: #ffbedb;
+}
+#records [data-origin='Phigros'] {
+  --origin: #b2dcff;
+}
+#records [data-origin='Rotaeno'] {
+  --origin: #72e3ed;
+}
+#records [data-origin='孤独摇滚！'] {
+  --origin: #ff95c7;
+}
+#records [data-origin='本地曲目'] {
+  --origin: #d4cbdf;
+}
+#records #record-origin,
+#records #clear-origin,
+#record-matches small {
+  color: var(--origin);
+  overflow-wrap: anywhere;
+}
+#records #record-origin {
+  padding: 3px 0;
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 65%;
+  text-decoration: underline dotted #ffffff46;
+  text-underline-offset: 4px;
+}
+#record-artist[hidden] + #record-origin {
+  max-width:100%;
+  text-align:left;
+}
+#records #record-origin:hover {
+  text-decoration-color: currentColor;
+}
+#records #clear-origin {
+  font-size: 13px;
+  margin-top: 6px;
+  border-radius: 7px;
+  background: #ffffff0d;
+  padding: 4px 10px;
+  text-align: left;
+  max-width: 100%;
+}
+#record-matches small {
+  display: block;
+  font-size: 12px;
+}
+#records .rec-transport button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#liner option {
+  background: #252337;
+}
+
+#cloud-frame iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  border-radius: 10px;
+  background: #fff;
+}
+.rec-foot {
+  margin-top: 8px;
+  margin-bottom: -6px;
+}
+#records #restore-record {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fbc8de 32%,
+    #221c31 34%,
+    #423650 48%,
+    #161522 72%
+  );
+  color: #23182b;
+  box-shadow: 0 3px 16px #0004;
+}
+
+@media (max-width: 420px) {
+  #record-sheet {
+    padding: 12px;
+  }
+}
+
+#local-slot audio {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+#cloud-frame {
+  position: relative;
+}
+#cloud-frame.waiting iframe {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+#cloud-frame.waiting:before {
+  content: '正在加载单曲…';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #ffffff09;
+  color: #e5c7e8;
+  font-size: 14px;
+}
+
+#liner {
+  margin-top: 14px;
+}
+.rec-transport {
+  justify-content: space-between;
+  color: #f6daed;
+  margin: 9px 0;
+  font-size: 14px;
+  gap: 2px;
+}
+@media (max-width: 360px) {
+  .rec-transport {
+    font-size: 12px;
+  }
+}
+
+#find-record[aria-expanded='true'] {
+  color: var(--accent);
+}
+#record-search {
+  margin: 12px 0;
+}
+#record-query {
+  background: #ffffff0b;
+  font: 16px/1.5 system-ui;
+  color: #fff;
+  border: 1px solid #ffffff33;
+  border-radius: 8px;
+  padding: 7px 10px;
+  width: 100%;
+}
+#record-query::placeholder {
+  color: #c4bdd2;
+}
+#record-matches {
+  margin-top: 6px;
+  max-height: min(24dvh, 185px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color: #d5cde3;
+  font-size: 14px;
+}
+#record-matches button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+#record-matches button:is([aria-current], :focus-visible, :hover) {
+  color: #ffd8ea;
+  background: #ffffff0e;
+  outline-offset: -2px;
+}

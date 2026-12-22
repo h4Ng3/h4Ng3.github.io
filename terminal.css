@@ -1,0 +1,494 @@
+#panel:has(#term:not([hidden])) {
+  width: min(675px, 94vw);
+  padding: 0 24px 22px;
+  background: radial-gradient(ellipse at 100% 0, #22223d, #10121f 70%);
+  color: #c9e8df;
+  border: 1px solid #9f9fd32e;
+}
+#term {
+  font:
+    14px/1.8 Jet,
+    'Microsoft YaHei',
+    monospace;
+}
+.termTop {
+  padding: 14px 34px 14px 0;
+  border-bottom: 1px solid #aca7ca35;
+  color: #faf4ff;
+}
+.termTop i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9df9cc;
+  box-shadow: 0 0 10px #9df9cc75;
+}
+.termTop small {
+  float: right;
+  color: #b8aecf;
+  font: 12px/2 Jet;
+}
+#log {
+  font: inherit;
+  overflow-wrap: anywhere;
+  min-height: 12em;
+  max-height: min(46svh, 420px);
+  margin: 16px 0;
+  scrollbar-width: thin;
+}
+#log span {
+  display: block;
+}
+#log .prompt {
+  color: #cebaff;
+}
+#log .ok {
+  color: #ffdf9d;
+}
+#term form label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b3f6d7;
+}
+#cmd {
+  color: white;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  caret-color: #aaffce;
+}
+@media (max-width: 500px) {
+  #term {
+    font-size: 12px;
+  }
+  #panel:has(#term:not([hidden])) {
+    padding: 0 14px 16px;
+  }
+  .termTop small {
+    font-size: 10px;
+  }
+}
+#log span {
+  margin-bottom: 9px;
+}
+#log .scope {
+  font-family: Consolas, monospace;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  color: #a6ebef;
+  letter-spacing: 0.02em;
+}
+#log .letter {
+  border-left: 2px solid #e5c797;
+  background: linear-gradient(95deg, #56405057, transparent);
+  padding: 10px 14px;
+  color: #ffe9c5;
+  line-height: 1.95;
+}
+#log .margin {
+  color: #b6b8d2;
+  font-size: 0.93em;
+}
+#term.in-case #log {
+  max-height: min(55svh, 540px);
+}
+#term.in-case .termTop small {
+  color: #ebd5ab;
+}
+@media (max-width: 500px) {
+  #term.in-case #log {
+    max-height: 52svh;
+  }
+  #term.in-case .termTop small {
+    font-size: 10px;
+  }
+  #log .scope {
+    letter-spacing: 0;
+  }
+}
+#term.in-case .termTop {
+  padding-right: 22px;
+}
+#term.in-case .termTop button {
+  font: 12px/1.7 sans-serif;
+  padding-inline: 6px;
+  color: #d9c8ff;
+}
+#term.in-case .termTop button:hover {
+  color: #fff;
+}
+#log .film > div {
+  display: grid;
+  grid-template-columns: 32px repeat(16, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+  text-align: center;
+  margin: 3px 0;
+  font-size: 11px;
+  color: #bbecf2;
+}
+#log .film i {
+  font-style: normal;
+}
+#log .film .bar {
+  background: linear-gradient(to top, #416479 var(--h), #25293d var(--h));
+  line-height: 26px;
+  color: white;
+}
+#log .film div:first-child {
+  color: #aaa7c3;
+}
+#log .film div:nth-child(2) .bar {
+  background: linear-gradient(to top, #685478 var(--h), #25293d var(--h));
+}
+#log .film div:last-child:not(:has(.bar)) {
+  color: #ffbd9b;
+}
+@media (max-width: 440px) {
+  #term.in-case .termTop small {
+    float: none;
+    display: block;
+    margin-top: 6px;
+  }
+  #term.in-case #log {
+    max-height: 48svh;
+  }
+  #log .film > div {
+    gap: 1px;
+    font-size: 10px;
+    grid-template-columns: 25px repeat(16, minmax(0, 1fr));
+  }
+  #log .film .bar {
+    line-height: 21px;
+  }
+}
+#term .tty-more {
+  display: block;
+  margin: -9px auto 5px;
+  font-size: 12px;
+  color: #f4d899;
+}
+#term .tty-more[hidden] {
+  display: none;
+}
+
+/* The station window is tucked away while reading case files. */
+#panel:has(#term:not([hidden])) {
+  width: min(700px, 95vw);
+  background: linear-gradient(152deg, #16192b, #10121f 68%);
+  padding: 0 clamp(14px, 3vw, 25px) 15px;
+  border-radius: 16px;
+  max-height: 94dvh;
+  box-shadow: 0 22px 100px #08091b70;
+}
+#term:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(94dvh - 18px);
+}
+#term > * {
+  flex: none;
+}
+#term .airfield {
+  position: relative;
+  height: 110px;
+  overflow: hidden;
+  border-radius: 7px;
+  margin: 4px 0 0;
+  isolation: isolate;
+}
+#term .airfield svg {
+  stroke: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.airfield.early svg {
+  filter: hue-rotate(-14deg) brightness(1.16);
+}
+.airfield > div {
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffecd4;
+  background: linear-gradient(90deg, #141933d9, #18193488 56%, transparent);
+  padding: 0 75px 0 20px;
+}
+.airfield b {
+  font:
+    italic bold 48px/1 Jet,
+    monospace;
+  letter-spacing: -0.08em;
+}
+.airfield span {
+  font:
+    12px/1.7 Jet,
+    monospace;
+  letter-spacing: 0.09em;
+}
+.airfield .arrival {
+  transform: translate(353px, 32px) rotate(-10deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] .airfield .arrival {
+    animation: approach 26s linear infinite;
+  }
+  .beacon {
+    animation: beacon 2.4s ease infinite;
+  }
+}
+@keyframes approach {
+  from {
+    transform: translate(660px, 8px) rotate(-6deg);
+  }
+  to {
+    transform: translate(-64px, 90px) rotate(-6deg);
+  }
+}
+@keyframes beacon {
+  0%,
+  12%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  90% {
+    opacity: 0.18;
+  }
+}
+#term.in-case .airfield,
+#term.writing .airfield {
+  display: none;
+}
+#term .termTop {
+  border: none;
+  padding: 11px 24px 9px 0;
+  color: #d0d7ea;
+}
+#term #log {
+  flex: 1 1 auto;
+  min-height: 90px;
+  max-height: min(42dvh, 400px);
+  padding-right: 6px;
+  margin: 16px 0 6px;
+  overscroll-behavior: contain;
+  scrollbar-color: #484b69 transparent;
+}
+#term.in-case #log {
+  max-height: min(58dvh, 570px);
+}
+#term .transcript {
+  font-family: system-ui, sans-serif;
+  line-height: 1.9;
+  color: #d8daed;
+  max-width: 41em;
+}
+#term .phone-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 12px;
+}
+#term .phone-options button {
+  color: #ffe1b2;
+  text-align: left;
+  padding: 5px 0;
+  border-bottom: 1px dashed #ffc98d70;
+}
+#term .phone-options button:hover {
+  color: white;
+}
+#term form {
+  display: flex;
+  border-top: 1px solid #c1c0f529;
+  padding: 10px 0 4px;
+  align-items: center;
+}
+#term form label {
+  min-width: 0;
+  flex: 1;
+}
+#term form button {
+  padding: 3px 9px;
+  color: #abaecc;
+}
+#term form:focus-within {
+  border-color: #82d6be65;
+}
+#term #cmd {
+  font: inherit;
+}
+#tty-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#tty-actions button,
+#tty-pad button {
+  font:
+    12px/2 Jet,
+    system-ui;
+  color: #bbb4d7;
+  padding: 2px 4px;
+}
+#tty-actions button:nth-last-child(2) {
+  margin-left: auto;
+}
+#tty-actions button:hover,
+#tty-pad button:hover,
+#term form button:hover {
+  color: #fff;
+}
+#tty-pad {
+  font: 12px/2 system-ui;
+  color: #efd3b2;
+}
+#tty-pad button {
+  float: right;
+}
+#scratch {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  max-height: 20dvh;
+  background: #242239;
+  border: 1px solid #b5a2d330;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #fff2d8;
+  font:
+    14px/1.6 Jet,
+    monospace;
+}
+#term button:focus-visible,
+#term textarea:focus-visible {
+  outline: 1px solid #bfeadb;
+  outline-offset: 2px;
+}
+#term .bays {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin: 12px 0;
+  max-width: 370px;
+}
+#term .bays button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  text-align: center;
+  border-bottom: 1px solid #8585aa70;
+  padding: 3px;
+  color: #a4a5c1;
+}
+#term .bays b {
+  font:
+    14px/1.9 Jet,
+    monospace;
+  background: #24283e;
+  border-radius: 3px;
+  color: var(--tag, #5a5b75);
+}
+#term .bays button[aria-pressed='true'] {
+  outline: 1px solid #ffe498;
+  background: #ffc58417;
+  border-radius: 4px;
+}
+#term .bays button:hover {
+  border-color: #ffc5d2;
+}
+@media (max-width: 520px) {
+  #term .airfield {
+    height: 82px;
+  }
+  .airfield > div {
+    padding-left: 12px;
+  }
+  .airfield b {
+    font-size: 36px;
+  }
+  .airfield span {
+    font-size: 10px;
+  }
+  #tty-actions {
+    gap: 4px;
+  }
+  #term #cmd,
+  #scratch {
+    font-size: 16px;
+  }
+  #term .termTop {
+    padding-right: 26px;
+  }
+}
+@media (max-height: 550px) {
+  #term .airfield {
+    display: none;
+  }
+  #term #log {
+    margin: 4px 0;
+    min-height: 42px;
+  }
+  #term form {
+    padding: 3px 0;
+  }
+  #term .termTop {
+    padding-block: 4px;
+  }
+}
+
+#term .timetable {
+  max-width: 440px;
+  text-align: right;
+  color: #c5bada;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+.timetable > div:first-child {
+  text-align: left;
+}
+.timetable > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 7px 0;
+}
+.timetable > div button {
+  font:
+    18px/1.7 Jet,
+    monospace;
+  background: #2b2f4b;
+  color: #c9f6ed;
+  padding: 3px 0;
+  border-radius: 5px;
+  border-bottom: 2px solid #595679;
+}
+.timetable > div button:before {
+  content: attr(data-hour);
+  display: block;
+  border-bottom: 1px solid #17172c;
+  color: #a9afce;
+  font:
+    11px/1.6 Jet,
+    monospace;
+}
+.timetable > div button[aria-pressed='true'] {
+  background: #654a55;
+  color: #ffecb3;
+  border-bottom-color: #ffcf98;
+}
+.timetable > button {
+  color: #ffdf9d;
+  padding: 5px 0;
+}
+#term :is(.bays, .timetable) button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
