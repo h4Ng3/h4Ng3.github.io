@@ -492,3 +492,12 @@
   opacity: 0.6;
   cursor: default;
 }
+
+#term:not(.on-duty) .airfield,
+#tty-actions:empty {
+  display: none;
+}
+#term:not(.in-case) #log {
+  min-height: 3.6em;
+  margin-top: 8px;
+}

@@ -696,17 +696,16 @@
   const tools = term.querySelector('#tty-actions')
   function actions() {
     tools.replaceChildren()
+    if (!channel) return
     const keys =
       channel === 2
         ? ['board', 'undo']
         : channel === 1
           ? ['board']
-          : channel
-            ? ['replay']
-            : ['help', 'ls', 'lost', ...(discovered ? ['resume'] : [])]
+          : ['replay']
     for (const key of [
       ...keys,
-      ...(channel ? ['exit'] : []),
+      'exit',
       'memo',
       'clear',
     ]) {
@@ -715,10 +714,8 @@
       b.textContent =
         {
           exit: '离开',
-          resume: '续查',
           memo: '便笺',
           clear: '清屏',
-          lost: '失物招领',
           undo: '撤回',
           board: channel === 1 ? '排班' : '货舱',
           replay: '重读',
@@ -751,7 +748,6 @@
     if (!channel)
       return [
         ...plain,
-        'lost',
         ...(discovered ? ['resume'] : []),
         ...(stat && tape ? ['tune'] : []),
       ]
@@ -837,6 +833,7 @@
           .join('\n') || '还没有输入记录。',
         'margin',
       )
+    if (!channel) term.classList.toggle('on-duty', cmd === 'lost' || /^[12]$/.test(cmd) && term.classList.contains('on-duty'))
     if (!channel && night(cmd, arg)) return
     if (cmd === 'clear') {
       log.replaceChildren()
@@ -869,7 +866,7 @@
       )
     if (cmd === 'help')
       return print(
-        'ls           目录\ncat 文件名   读文件\nstat 文件名  文件信息\nwhoami       当前身份\ndate         本地时间\nlost         失物招领 · 输入 1 或 2 做选择\nmemo         打开或收起便笺\nhistory      本次输入记录\nclear        清屏\nTab 补全　↑ ↓ 翻历史　Ctrl+L 清屏　Ctrl+U 删到行首',
+        commands().join('  '),
       )
     if (cmd === 'date') return print(new Date().toLocaleString('zh-CN'))
     if (cmd === 'whoami') return print('guest   /   只读会话')
@@ -886,7 +883,7 @@
       return print(
         '文章  ' +
           term.dataset.count +
-          ' 篇\n上次校时有三路信号。记录比目录多一份。',
+          ' 篇\n上次校时有三路信号。记录比目录多一份。\n值夜人的分机号：lost',
       )
     if (cmd === 'stat' && ['notes.txt', 'about.txt'].includes(arg))
       return print(
@@ -933,7 +930,7 @@
     print(
       channel
         ? '没有这个操作。guide 查看例子，replay 重读题面。'
-        : '没有这条记录。输入 help 查看可用指令。',
+        : cmd + ': command not found',
     )
   }
   input.addEventListener('input', () => delete input.dataset.lastTab)
@@ -1020,6 +1017,5 @@
     }
   }
   actions()
-  print('值夜人不在。柜台下面的电话响了两声。')
-  print('lost  代个班　　help  查看指令', 'margin')
+  print('昨晚留下的那份文件，还在。', 'margin')
 })()
