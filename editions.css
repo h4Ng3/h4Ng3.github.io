@@ -189,7 +189,7 @@ body:has(.hero[data-scene='1']):not(.down) #audioBar,
   content: '_';
   color: #ffda83;
   font-size: 0.66em;
-  animation: blink 1s infinite alternate;
+  animation: none;
 }
 .hero[data-scene='2'] p {
   margin: 1em 0;

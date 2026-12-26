@@ -501,8 +501,8 @@
             ['待会儿见', close],
           ]),
       ])
-    if (count() === 3 && !localStorage.beatDone)
-      options.push(['听听星星的节拍', invite])
+    if (count() === 3)
+      options.push(localStorage.beatDone ? ['再玩一局', unlock] : ['听听星星的节拍', invite])
     options.push(['待会儿见', close])
     say('Hikari', words, options)
   }
@@ -555,7 +555,7 @@
   function read(i) {
     localStorage.moonChapter = i
     $('.clock-layer').classList.toggle('still', i === 7)
-    tick()
+
     const [title, line, next] = story[i],
       options = []
     if (i === 13 || i === 15) {
@@ -624,19 +624,7 @@
     say(title, line, options)
   }
 
-  function tick() {
-    if (!$('.unlock') || $('.clock-layer.still')) return
-    const now = new Date(),
-      m = now.getMinutes() + now.getSeconds() / 60
-    $('.hour-hand').setAttribute(
-      'transform',
-      'rotate(' + ((now.getHours() % 12) + m / 60) * 30 + ')',
-    )
-    $('.minute-hand').setAttribute('transform', 'rotate(' + m * 6 + ')')
-    $('.unlock time').textContent = now.toTimeString().slice(0, 8)
-  }
   function draw() {
-    if (!$('.unlock')) return
     document
       .querySelectorAll('.glint')
       .forEach((b) =>
@@ -645,20 +633,17 @@
           !!localStorage['fragment' + b.dataset.star],
         ),
       )
-    const canReplay = count() === 3 && localStorage.beatDone === '1'
-    $('.unlock').disabled = !canReplay
-    $('.unlock span').hidden = !canReplay
   }
   function init() {
     if (!$('.meet')) return
     $('.reply').hidden = true
     $('.clock-layer').classList.remove('still')
-    tick()
+
     draw()
   }
   document.addEventListener('phasechange', init)
   init()
-  setInterval(tick, 1000)
+
   const dlg = $('#beats'),
     pad = $('#drum'),
     grade = $('#grade'),
@@ -833,7 +818,7 @@
       $('.meet').focus({ preventScroll: true })
       $('.reply').hidden = true
       $('.clock-layer').classList.remove('still')
-      tick()
+
     }
     if (b.matches('.meet')) {
       if ($('.reply').hidden) chat(true)
@@ -880,7 +865,7 @@
         ],
       )
     }
-    if (b.matches('.unlock') && !b.disabled) unlock()
+
   })
   function tone(f, when = 0) {
     if (!ctx) return

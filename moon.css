@@ -468,7 +468,9 @@
   border: 1px solid #ffe3ab77;
   transition: 0.25s;
 }
-.meet:hover:after {
+.meet:after { opacity: 0; }
+.meet:focus-visible:after, .meet:hover:after {
+  opacity: 1;
   transform: translateY(-5px);
 }
 @media (max-width: 760px) {
@@ -522,9 +524,7 @@
   pointer-events: none;
   animation: none;
 }
-.clock-layer.still .clock-face > g {
-  stroke: #f3a8bc;
-}
+.clock-layer.still .cut { filter: brightness(1.45) saturate(.65); }
 @media (min-width: 761px) and (max-width: 1099px) {
   .hero[data-scene='0'] {
     --pos: 61%;
@@ -608,4 +608,85 @@
   .unlock span {
     font-size: 15px;
   }
+}
+
+/* Don't repeat the two lead articles on covers that already show them. */
+.hero:is([data-scene='0'], [data-scene='2']) ~ #notes .track:nth-child(-n+2) {
+  display: none;
+}
+
+.hero .slides { gap: 3px; }
+.hero .slides button {
+  border-color: transparent;
+  width: 42px;
+  height: 42px;
+  opacity: .55;
+  transition: opacity .2s, background .2s;
+}
+.hero .slides button:is(:hover,:focus-visible) { opacity: 1; }
+.hero .glint {
+  animation: none;
+  font-size: 21px;
+  opacity: .68;
+  text-shadow: 0 0 8px #ffdb95;
+}
+.hero .glint:after { opacity: 0; transition: opacity .2s; }
+.hero .glint:is(:hover,:focus-visible) { opacity: 1; }
+.hero .glint:not(.found):is(:hover,:focus-visible):after { opacity: .85; }
+.hero .glint.found { opacity: .26; }
+.hero .stars b { animation: none; }
+@media (max-width: 760px) {
+  
+  .hero .slides button { width: 40px; height: 40px; }
+}
+
+/* A short illustrated byline */
+main:has(.hero) > #me {
+  position:relative; isolation:isolate;
+  width:min(1230px,94%); aspect-ratio:2.52; min-height:360px;
+  margin-block:clamp(52px,7.2vw,125px) 2vw;
+  display:grid; align-items:center;
+  --glass:#7d99be; --ice:#48d5e9; --edge:#fa6478;
+}
+#me .intro-copy {margin-left:9%; z-index:2; width:fit-content}
+#me h2 {
+  position:relative; margin:0 0 30px; width:max-content;
+  font: 600 clamp(52px,6.7vw,95px)/1 Hand;
+  letter-spacing:-.042em; transform:rotate(-6deg);
+  text-shadow:-1.4px 1px var(--ice),1.4px 0 #f36a868a;
+}
+#me .flourish { position:absolute; width:116%; left:-8%; top:76%; overflow:visible; fill:none; stroke:var(--glass); stroke-width:1.3; }
+#me .about-line {font-size:16px; margin:0 0 30px 4px; color:var(--ink);letter-spacing:.045em}
+#me .intro-links {display:flex; gap:26px; margin-left:4px; font-size:14px}
+#me .intro-links a {border:0; color:var(--muted); transition:color .25s}
+#me .intro-links a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.intro-art { margin:0; position:absolute; inset:0 0 0 33%; isolation:isolate }
+#me .intro-art img, .intro-art:before,.intro-art:after {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 19%;margin:0;
+  clip-path:polygon(23% 4%,100% 0,84% 91%,0 100%);
+}
+.intro-art:before,.intro-art:after {
+  content:'';background:url('/media/ice.webp') center 19%/cover no-repeat;
+  opacity:.75;
+}
+.intro-art:before {clip-path:polygon(17% 11%,21% 6%,0 93%,-4% 94%);transform:translate(-1.5%,0);filter:saturate(.55)}
+.intro-art:after {clip-path:polygon(100% 9%,100% 33%,90% 84%,86% 90%);transform:translate(1%,0)}
+#me .facets{position:absolute;inset:-5% 0;width:100%;height:110%;overflow:visible;pointer-events:none;z-index:1;color:var(--ink)}
+#artwork {margin-top:4em; font-size:15px}
+#artwork h2 {font-size:23px; margin-bottom:1em}
+@media(max-width:980px) {
+  #me .intro-copy{margin-left:5%}
+  #me .about-line{font-size:15px}
+  #me h2{font-size:52px}
+}
+@media(max-width:700px){
+  main:has(.hero)>#me {display:flex;flex-direction:column-reverse;align-items:stretch;aspect-ratio:auto;min-height:0; margin-block:52px 35px}
+  #me .intro-art {position:relative;inset:auto; aspect-ratio:1.31; margin:0 2% 0 6%}
+  #me .intro-art img, .intro-art:before,.intro-art:after {object-position:center 29%;background-position:center 29%}
+  #me .intro-copy{margin:0 0 0 8%}
+  #me h2{font-size:51px; margin:4px 0 21px}
+  #me .about-line{margin:0 0 14px 2px;font-size:15px}
+  #me .intro-links{margin-left:2px}
+  #me .facets{overflow:hidden}
 }

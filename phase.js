@@ -257,7 +257,7 @@
     if ($('#beats').open && !room.hidden && slot.firstChild) stopRecord()
   })
   // Warm just the saved track (or the first song). Playback still requires a click.
-  tune({ warmup: true })
+  if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) tune({ warmup: true })
   audio.onended = () => {
     if (room.hidden) return
     select.value = 'local-' + ((index + 1) % list.length)
@@ -406,6 +406,8 @@
     /* Home always opens the configured artwork. */
     edition(i, true)
   }
+  let seenIntro = false
+  try { seenIntro = sessionStorage.getItem('phase-intro') === '1' } catch {}
   function edition(i, animate = false) {
     const hero = $('.hero')
     const line = $('#type')
@@ -418,7 +420,7 @@
     ][i]
     $('.read').textContent = [
       '翻翻文章　↗',
-      '读点近况 ↘',
+      '翻翻文章 ↘',
       '全部笔记 ↗',
       '选文章　▶',
     ][i]
@@ -427,13 +429,20 @@
       i
     ]
     clearInterval(typing)
+    line.classList.remove('typing')
     line.textContent = str
-    if (!reduced.matches) {
+    if (!seenIntro && !reduced.matches) {
+      seenIntro = true
+      try { sessionStorage.setItem('phase-intro', '1') } catch {}
+      line.classList.add('typing')
       line.textContent = ''
       let n = 0
       typing = setInterval(() => {
         line.textContent = str.slice(0, ++n)
-        if (n >= str.length) clearInterval(typing)
+        if (n >= str.length) {
+          clearInterval(typing)
+          line.classList.remove('typing')
+        }
       }, 80)
     }
     const img = $('picture img')
@@ -448,8 +457,6 @@
     img.src = '/media/' + ['clock', 'wave', 'tower', 'music'][i] + '.webp'
     hero.dataset.scene = i
     document.dispatchEvent(new Event('phasechange'))
-    $('.slides span').textContent = '0' + (i + 1)
-    hero.style.setProperty('--line', (i + 1) * 25 + '%')
     if (animate && !reduced.matches)
       img.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 620 })
   }
